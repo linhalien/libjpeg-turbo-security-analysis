@@ -1,0 +1,47 @@
+rules:
+  - id: libjpeg-signed-dim-mul-alloc
+    languages: [c]
+    severity: ERROR
+    message: "Potential 32-bit signed integer overflow in tjAlloc/malloc dimension multiplication (CVE-2018-20330 pattern)."
+    patterns:
+      - pattern-either:
+          - pattern: tjAlloc($A * $B)
+          - pattern: malloc($A * $B)
+          - pattern: $W = biWidth * $C;
+          - pattern: row_width = (JDIMENSION)(biWidth * $C);
+
+  - id: libjpeg-unchecked-colormap-index
+    languages: [c]
+    severity: ERROR
+    message: "Colormap or rescale lookup table indexed by untrusted pixel value without explicit bounds check (CVE-2018-14498 / CVE-2020-13790 / CVE-2021-46822 pattern)."
+    patterns:
+      - pattern-either:
+          - pattern: $CMAP[$CH][$IDX]
+          - pattern: rescale[$IDX]
+      - metavariable-regex:
+          metavariable: $CMAP
+          regex: ".*colormap.*"
+
+  - id: libjpeg-null-cconvert-deref
+    languages: [c]
+    severity: ERROR
+    message: "Direct dereference of cinfo->cconvert->color_convert in scanline skipping (CVE-2020-35538 pattern)."
+    pattern: (*cinfo->cconvert->color_convert)(...)
+
+  - id: libjpeg-getc-loop-no-eof
+    languages: [c]
+    severity: WARNING
+    message: "Loop reading bytes with getc() without checking EOF (CVE-2018-11813 pattern)."
+    patterns:
+      - pattern: |
+          for ($INIT; $COND; $INC) {
+            ...
+            getc($F)
+            ...
+          }
+      - pattern-not: |
+          for ($INIT; $COND; $INC) {
+            ...
+            EOF
+            ...
+          }

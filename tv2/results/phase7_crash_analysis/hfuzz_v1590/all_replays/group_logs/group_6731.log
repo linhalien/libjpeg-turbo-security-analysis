@@ -1,0 +1,30 @@
+TARGET=tjloadimage
+MODE=rgb
+COUNT=1
+SIGNATURE=UBSAN | /workspace/targets/libjpeg-turbo-1.5.90/turbojpeg.c:2002:47: runtime error: signed integer overflow: 12 * 536870916 cannot be represented in type 'int'
+REPRESENTATIVE=/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/results/phase6_hfuzz_rerun_4h/tjloadimage_v1590/crashes/SIGVTALRM.PC.642510d11694.STACK.d7a2f0c45.CODE.0.ADDR.7b5c69be0370.INSTR.movabs_$0xaaaaaaaaaaaaaaaa,%rcx.fuzz
+
+
+[+] Calling tjLoadImage(pixelFormat=0) on /home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/results/phase6_hfuzz_rerun_4h/tjloadimage_v1590/crashes/SIGVTALRM.PC.642510d11694.STACK.d7a2f0c45.CODE.0.ADDR.7b5c69be0370.INSTR.movabs_$0xaaaaaaaaaaaaaaaa,%rcx.fuzz
+/workspace/targets/libjpeg-turbo-1.5.90/turbojpeg.c:2002:47: runtime error: signed integer overflow: 12 * 536870916 cannot be represented in type 'int'
+==29998==WARNING: invalid path to external symbolizer!
+==29998==WARNING: Failed to use and restart external symbolizer!
+    #0 0x569a609e7725  (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_tjloadimage+0x2bd725) (BuildId: 6fa526418ba96748e11b7f612cf5c558f94c601a)
+    #1 0x569a609b7ba9  (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_tjloadimage+0x28dba9) (BuildId: 6fa526418ba96748e11b7f612cf5c558f94c601a)
+    #2 0x720706c2a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #3 0x720706c2a28a  (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #4 0x569a608cf404  (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_tjloadimage+0x1a5404) (BuildId: 6fa526418ba96748e11b7f612cf5c558f94c601a)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /workspace/targets/libjpeg-turbo-1.5.90/turbojpeg.c:2002:47 
+=================================================================
+==29998==ERROR: AddressSanitizer: requested allocation size 0xffffffff80000030 (0xffffffff80001030 after adjustments for alignment, red zones etc.) exceeds maximum supported size of 0x10000000000 (thread T0)
+    #0 0x569a609730f8  (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_tjloadimage+0x2490f8) (BuildId: 6fa526418ba96748e11b7f612cf5c558f94c601a)
+    #1 0x569a609e772d  (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_tjloadimage+0x2bd72d) (BuildId: 6fa526418ba96748e11b7f612cf5c558f94c601a)
+    #2 0x569a609b7ba9  (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_tjloadimage+0x28dba9) (BuildId: 6fa526418ba96748e11b7f612cf5c558f94c601a)
+    #3 0x720706c2a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #4 0x720706c2a28a  (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #5 0x569a608cf404  (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_tjloadimage+0x1a5404) (BuildId: 6fa526418ba96748e11b7f612cf5c558f94c601a)
+
+==29998==HINT: if you don't care about these errors you may set allocator_may_return_null=1
+SUMMARY: AddressSanitizer: allocation-size-too-big (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_tjloadimage+0x2490f8) (BuildId: 6fa526418ba96748e11b7f612cf5c558f94c601a) 
+==29998==ABORTING

@@ -1,0 +1,2 @@
+[+] Calling tjLoadImage(pixelFormat=6) on tv2/results/phase6_hfuzz_rerun_4h/tjloadimage_v1590/crashes/SIGVTALRM.PC.629ef3406313.STACK.d7a2f0c45.CODE.0.ADDR.6fe0760e05e8.INSTR.mov____%rbx,%rdi.fuzz
+[-] tjLoadImage returned NULL: Bogus input colorspace

@@ -29,4 +29,10 @@ RUN git clone --depth 1 --branch 2.6 https://github.com/google/honggfuzz.git /op
 
 ENV PATH="/opt/honggfuzz:/opt/honggfuzz/hfuzz_cc:${PATH}"
 
+# --- Static Analysis Tools (TV3) ---
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    cppcheck \
+    clang-tools-20 \
+    && rm -rf /var/lib/apt/lists/*
+
 WORKDIR /workspace

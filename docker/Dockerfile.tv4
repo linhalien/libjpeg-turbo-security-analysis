@@ -1,0 +1,25 @@
+# Extends the base fuzzing image (docker/Dockerfile) with Bounded Model Checking tools for TV4:
+#   - CBMC (via apt, always available offline/online)
+#   - ESBMC (official Linux release from github.com/esbmc/esbmc)
+# Build base first: docker build -t libjpeg-fuzz-env -f docker/Dockerfile .
+# Then build this:  docker build -t libjpeg-tv4-env -f docker/Dockerfile.tv4 .
+FROM libjpeg-fuzz-env
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y \
+    cbmc \
+    unzip \
+    curl \
+    patch \
+    && rm -rf /var/lib/apt/lists/*
+
+# Install latest official ESBMC Linux binary; keep build resilient if release download changes
+RUN mkdir -p /opt/esbmc \
+    && curl -fsSL -L https://github.com/esbmc/esbmc/releases/latest/download/esbmc-linux.zip -o /tmp/esbmc.zip \
+    && unzip -q /tmp/esbmc.zip -d /opt/esbmc \
+    && rm -f /tmp/esbmc.zip \
+    && ESBMC_BIN=$(find /opt/esbmc -type f -name esbmc -perm -u+x | head -n 1) \
+    && if [ -n "$ESBMC_BIN" ]; then ln -sf "$ESBMC_BIN" /usr/local/bin/esbmc; fi
+
+WORKDIR /workspace

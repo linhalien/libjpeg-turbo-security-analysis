@@ -1,0 +1,2 @@
+[+] Calling tjLoadImage(pixelFormat=0) on tv2/results/phase6_afl/tjloadimage_v1590/default/crashes.2026-12-02-23:32:06/id:000003,sig:06,src:001221,time:14617170,execs:34724170,op:havoc,rep:5
+[-] tjLoadImage returned NULL: Numeric value out of range in BMP file

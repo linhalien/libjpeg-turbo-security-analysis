@@ -1,0 +1,876 @@
+[  1%] Building C object CMakeFiles/rdjpgcom.dir/rdjpgcom.c.o
+[  2%] Building C object CMakeFiles/simd.dir/jsimd_none.c.o
+[  2%] Built target simd
+[  3%] Building C object CMakeFiles/wrjpgcom.dir/wrjpgcom.c.o
+[  3%] Linking C executable rdjpgcom
+[  3%] Built target rdjpgcom
+[  3%] Building C object md5/CMakeFiles/md5cmp.dir/md5cmp.c.o
+[  4%] Building C object md5/CMakeFiles/md5cmp.dir/md5.c.o
+[  5%] Linking C executable wrjpgcom
+[  5%] Built target wrjpgcom
+[  5%] Building C object md5/CMakeFiles/md5cmp.dir/md5hl.c.o
+[  5%] Building C object CMakeFiles/jpeg-static.dir/jcapimin.c.o
+[  6%] Building C object CMakeFiles/jpeg-static.dir/jcapistd.c.o
+[  7%] Building C object CMakeFiles/jpeg-static.dir/jccoefct.c.o
+[  8%] Linking C executable md5cmp
+[  8%] Built target md5cmp
+[  8%] Building C object CMakeFiles/jpeg-static.dir/jccolor.c.o
+[  9%] Building C object CMakeFiles/jpeg-static.dir/jcdctmgr.c.o
+[ 10%] Building C object CMakeFiles/turbojpeg-static.dir/jcapimin.c.o
+[ 11%] Building C object CMakeFiles/turbojpeg-static.dir/jcapistd.c.o
+[ 11%] Building C object CMakeFiles/turbojpeg-static.dir/jccoefct.c.o
+[ 12%] Building C object CMakeFiles/jpeg-static.dir/jchuff.c.o
+[ 13%] Building C object CMakeFiles/turbojpeg-static.dir/jccolor.c.o
+[ 14%] Building C object CMakeFiles/turbojpeg-static.dir/jcdctmgr.c.o
+[ 14%] Building C object CMakeFiles/turbojpeg-static.dir/jchuff.c.o
+[ 14%] Building C object CMakeFiles/jpeg-static.dir/jcicc.c.o
+[ 15%] Building C object CMakeFiles/jpeg-static.dir/jcinit.c.o
+[ 16%] Building C object CMakeFiles/jpeg-static.dir/jcmainct.c.o
+[ 16%] Building C object CMakeFiles/jpeg-static.dir/jcmarker.c.o
+[ 17%] Building C object CMakeFiles/turbojpeg-static.dir/jcicc.c.o
+[ 18%] Building C object CMakeFiles/turbojpeg-static.dir/jcinit.c.o
+[ 18%] Building C object CMakeFiles/turbojpeg-static.dir/jcmainct.c.o
+[ 19%] Building C object CMakeFiles/turbojpeg-static.dir/jcmarker.c.o
+[ 20%] Building C object CMakeFiles/jpeg-static.dir/jcmaster.c.o
+[ 21%] Building C object CMakeFiles/turbojpeg-static.dir/jcmaster.c.o
+[ 22%] Building C object CMakeFiles/jpeg-static.dir/jcomapi.c.o
+[ 22%] Building C object CMakeFiles/jpeg-static.dir/jcparam.c.o
+[ 22%] Building C object CMakeFiles/turbojpeg-static.dir/jcomapi.c.o
+[ 23%] Building C object CMakeFiles/turbojpeg-static.dir/jcparam.c.o
+[ 24%] Building C object CMakeFiles/jpeg-static.dir/jcphuff.c.o
+[ 25%] Building C object CMakeFiles/turbojpeg-static.dir/jcphuff.c.o
+[ 26%] Building C object CMakeFiles/jpeg-static.dir/jcprepct.c.o
+[ 26%] Building C object CMakeFiles/turbojpeg-static.dir/jcprepct.c.o
+[ 26%] Building C object CMakeFiles/jpeg-static.dir/jcsample.c.o
+[ 27%] Building C object CMakeFiles/turbojpeg-static.dir/jcsample.c.o
+[ 28%] Building C object CMakeFiles/jpeg-static.dir/jctrans.c.o
+[ 29%] Building C object CMakeFiles/turbojpeg-static.dir/jctrans.c.o
+[ 30%] Building C object CMakeFiles/jpeg-static.dir/jdapimin.c.o
+[ 30%] Building C object CMakeFiles/jpeg-static.dir/jdapistd.c.o
+[ 30%] Building C object CMakeFiles/turbojpeg-static.dir/jdapimin.c.o
+[ 31%] Building C object CMakeFiles/turbojpeg-static.dir/jdapistd.c.o
+[ 32%] Building C object CMakeFiles/jpeg-static.dir/jdatadst.c.o
+In file included from /tmp/gcc_sg_work/src-v1590-blind/jpeglib.h:31,
+                 from /tmp/gcc_sg_work/src-v1590-blind/jdatadst.c:23:
+/tmp/gcc_sg_work/src-v1590-blind/jdatadst.c: In function 'empty_mem_output_buffer':
+/tmp/gcc_sg_work/src-v1590-blind/jmorecfg.h:248:17: warning: leak of 'nextbuffer' [CWE-401] [-Wanalyzer-malloc-leak]
+  248 | #define TRUE    1
+      |                 ^
+/tmp/gcc_sg_work/src-v1590-blind/jdatadst.c:157:10: note: in expansion of macro 'TRUE'
+  157 |   return TRUE;
+      |          ^~~~
+  'empty_mem_output_buffer': events 1-3
+    |
+    |  139 |   nextbuffer = (JOCTET *)malloc(nextsize);
+    |      |                          ^~~~~~~~~~~~~~~~
+    |      |                          |
+    |      |                          (1) allocated here
+    |  140 | 
+    |  141 |   if (nextbuffer == NULL)
+    |      |      ~                    
+    |      |      |
+    |      |      (2) assuming 'nextbuffer' is non-NULL
+    |      |      (3) following 'false' branch (when 'nextbuffer' is non-NULL)...
+    |
+  'empty_mem_output_buffer': event 4
+    |
+    |  144 |   MEMCOPY(nextbuffer, dest->buffer, dest->bufsize);
+/tmp/gcc_sg_work/src-v1590-blind/jinclude.h:75:56: note: in definition of macro 'MEMCOPY'
+    |   75 |   memcpy((void *)(dest), (const void *)(src), (size_t)(size))
+    |      |                                                        ^~~~
+    |
+  'empty_mem_output_buffer': event 5
+    |
+    |/tmp/gcc_sg_work/src-v1590-blind/jmorecfg.h:248:17:
+    |  248 | #define TRUE    1
+    |      |                 ^
+    |      |                 |
+    |      |                 (5) 'nextbuffer' leaks here; was allocated at (1)
+/tmp/gcc_sg_work/src-v1590-blind/jdatadst.c:157:10: note: in expansion of macro 'TRUE'
+    |  157 |   return TRUE;
+    |      |          ^~~~
+    |
+[ 33%] Building C object CMakeFiles/jpeg-static.dir/jdatasrc.c.o
+[ 34%] Building C object CMakeFiles/turbojpeg-static.dir/jdatadst.c.o
+[ 34%] Building C object CMakeFiles/jpeg-static.dir/jdcoefct.c.o
+In file included from /tmp/gcc_sg_work/src-v1590-blind/jpeglib.h:31,
+                 from /tmp/gcc_sg_work/src-v1590-blind/jdatadst.c:23:
+/tmp/gcc_sg_work/src-v1590-blind/jdatadst.c: In function 'empty_mem_output_buffer':
+/tmp/gcc_sg_work/src-v1590-blind/jmorecfg.h:248:17: warning: leak of 'nextbuffer' [CWE-401] [-Wanalyzer-malloc-leak]
+  248 | #define TRUE    1
+      |                 ^
+/tmp/gcc_sg_work/src-v1590-blind/jdatadst.c:157:10: note: in expansion of macro 'TRUE'
+  157 |   return TRUE;
+      |          ^~~~
+  'empty_mem_output_buffer': events 1-3
+    |
+    |  139 |   nextbuffer = (JOCTET *)malloc(nextsize);
+    |      |                          ^~~~~~~~~~~~~~~~
+    |      |                          |
+    |      |                          (1) allocated here
+    |  140 | 
+    |  141 |   if (nextbuffer == NULL)
+    |      |      ~                    
+    |      |      |
+    |      |      (2) assuming 'nextbuffer' is non-NULL
+    |      |      (3) following 'false' branch (when 'nextbuffer' is non-NULL)...
+    |
+  'empty_mem_output_buffer': event 4
+    |
+    |  144 |   MEMCOPY(nextbuffer, dest->buffer, dest->bufsize);
+/tmp/gcc_sg_work/src-v1590-blind/jinclude.h:75:56: note: in definition of macro 'MEMCOPY'
+    |   75 |   memcpy((void *)(dest), (const void *)(src), (size_t)(size))
+    |      |                                                        ^~~~
+    |
+  'empty_mem_output_buffer': event 5
+    |
+    |/tmp/gcc_sg_work/src-v1590-blind/jmorecfg.h:248:17:
+    |  248 | #define TRUE    1
+    |      |                 ^
+    |      |                 |
+    |      |                 (5) 'nextbuffer' leaks here; was allocated at (1)
+/tmp/gcc_sg_work/src-v1590-blind/jdatadst.c:157:10: note: in expansion of macro 'TRUE'
+    |  157 |   return TRUE;
+    |      |          ^~~~
+    |
+[ 34%] Building C object CMakeFiles/turbojpeg-static.dir/jdatasrc.c.o
+[ 35%] Building C object CMakeFiles/turbojpeg-static.dir/jdcoefct.c.o
+[ 36%] Building C object CMakeFiles/jpeg-static.dir/jdcolor.c.o
+[ 37%] Building C object CMakeFiles/turbojpeg-static.dir/jdcolor.c.o
+[ 38%] Building C object CMakeFiles/jpeg-static.dir/jddctmgr.c.o
+[ 38%] Building C object CMakeFiles/turbojpeg-static.dir/jddctmgr.c.o
+[ 38%] Building C object CMakeFiles/jpeg-static.dir/jdhuff.c.o
+[ 39%] Building C object CMakeFiles/turbojpeg-static.dir/jdhuff.c.o
+[ 40%] Building C object CMakeFiles/jpeg-static.dir/jdicc.c.o
+[ 41%] Building C object CMakeFiles/jpeg-static.dir/jdinput.c.o
+[ 42%] Building C object CMakeFiles/turbojpeg-static.dir/jdicc.c.o
+[ 42%] Building C object CMakeFiles/jpeg-static.dir/jdmainct.c.o
+[ 42%] Building C object CMakeFiles/turbojpeg-static.dir/jdinput.c.o
+[ 43%] Building C object CMakeFiles/turbojpeg-static.dir/jdmainct.c.o
+[ 44%] Building C object CMakeFiles/jpeg-static.dir/jdmarker.c.o
+[ 45%] Building C object CMakeFiles/turbojpeg-static.dir/jdmarker.c.o
+[ 46%] Building C object CMakeFiles/jpeg-static.dir/jdmaster.c.o
+[ 46%] Building C object CMakeFiles/turbojpeg-static.dir/jdmaster.c.o
+[ 46%] Building C object CMakeFiles/jpeg-static.dir/jdmerge.c.o
+[ 47%] Building C object CMakeFiles/turbojpeg-static.dir/jdmerge.c.o
+[ 48%] Building C object CMakeFiles/jpeg-static.dir/jdphuff.c.o
+[ 49%] Building C object CMakeFiles/turbojpeg-static.dir/jdphuff.c.o
+[ 50%] Building C object CMakeFiles/jpeg-static.dir/jdpostct.c.o
+[ 50%] Building C object CMakeFiles/turbojpeg-static.dir/jdpostct.c.o
+[ 50%] Building C object CMakeFiles/jpeg-static.dir/jdsample.c.o
+[ 51%] Building C object CMakeFiles/turbojpeg-static.dir/jdsample.c.o
+[ 52%] Building C object CMakeFiles/jpeg-static.dir/jdtrans.c.o
+[ 53%] Building C object CMakeFiles/turbojpeg-static.dir/jdtrans.c.o
+[ 54%] Building C object CMakeFiles/jpeg-static.dir/jerror.c.o
+[ 54%] Building C object CMakeFiles/turbojpeg-static.dir/jerror.c.o
+[ 54%] Building C object CMakeFiles/jpeg-static.dir/jfdctflt.c.o
+[ 55%] Building C object CMakeFiles/turbojpeg-static.dir/jfdctflt.c.o
+[ 56%] Building C object CMakeFiles/jpeg-static.dir/jfdctfst.c.o
+[ 57%] Building C object CMakeFiles/turbojpeg-static.dir/jfdctfst.c.o
+[ 58%] Building C object CMakeFiles/jpeg-static.dir/jfdctint.c.o
+[ 58%] Building C object CMakeFiles/turbojpeg-static.dir/jfdctint.c.o
+[ 58%] Building C object CMakeFiles/jpeg-static.dir/jidctflt.c.o
+[ 59%] Building C object CMakeFiles/turbojpeg-static.dir/jidctflt.c.o
+[ 60%] Building C object CMakeFiles/jpeg-static.dir/jidctfst.c.o
+[ 61%] Building C object CMakeFiles/turbojpeg-static.dir/jidctfst.c.o
+[ 62%] Building C object CMakeFiles/jpeg-static.dir/jidctint.c.o
+[ 62%] Building C object CMakeFiles/turbojpeg-static.dir/jidctint.c.o
+[ 62%] Building C object CMakeFiles/jpeg-static.dir/jidctred.c.o
+[ 63%] Building C object CMakeFiles/turbojpeg-static.dir/jidctred.c.o
+[ 64%] Building C object CMakeFiles/jpeg-static.dir/jquant1.c.o
+[ 65%] Building C object CMakeFiles/turbojpeg-static.dir/jquant1.c.o
+[ 66%] Building C object CMakeFiles/jpeg-static.dir/jquant2.c.o
+[ 66%] Building C object CMakeFiles/turbojpeg-static.dir/jquant2.c.o
+[ 66%] Building C object CMakeFiles/jpeg-static.dir/jutils.c.o
+[ 67%] Building C object CMakeFiles/turbojpeg-static.dir/jutils.c.o
+[ 68%] Building C object CMakeFiles/jpeg-static.dir/jmemmgr.c.o
+[ 69%] Building C object CMakeFiles/turbojpeg-static.dir/jmemmgr.c.o
+/tmp/gcc_sg_work/src-v1590-blind/jmemmgr.c: In function 'free_pool':
+/tmp/gcc_sg_work/src-v1590-blind/jmemmgr.c:1032:20: warning: dereference of NULL 'lhdr_ptr' [CWE-476] [-Wanalyzer-null-dereference]
+ 1032 |     large_pool_ptr next_lhdr_ptr = lhdr_ptr->next;
+      |                    ^~~~~~~~~~~~~
+  'self_destruct': event 1
+    |
+    | 1062 | self_destruct(j_common_ptr cinfo)
+    |      | ^~~~~~~~~~~~~
+    |      | |
+    |      | (1) entry to 'self_destruct'
+    |
+  'self_destruct': events 2-4
+    |
+    | 1070 |   for (pool = JPOOL_NUMPOOLS - 1; pool >= JPOOL_PERMANENT; pool--) {
+    | 1071 |     free_pool(cinfo, pool);
+    |      |     ~~~~~~~~~~~~~~~~~~~~~~              
+    |      |     |
+    |      |     (3) ...to here
+    |      |     (4) calling 'free_pool' from 'self_destruct'
+    |
+    +--> 'free_pool': events 5-9
+           |
+           |  991 | free_pool(j_common_ptr cinfo, int pool_id)
+           |      | ^~~~~~~~~
+           |      | |
+           |      | (5) entry to 'free_pool'
+           |......
+           |  998 |   if (pool_id < 0 || pool_id >= JPOOL_NUMPOOLS)
+           |      |      ~
+           |      |      |
+           |      |      (6) following 'false' branch...
+           |......
+           | 1007 |   if (pool_id == JPOOL_IMAGE) {
+           |      |      ~
+           |      |      |
+           |      |      (7) ...to here
+           |      |      (8) following 'true' branch (when 'pool_id == 1')...
+           |......
+           | 1011 |     for (sptr = mem->virt_sarray_list; sptr != NULL; sptr = sptr->next) {
+           |      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           |      |               |
+           |      |               (9) ...to here
+           |
+    <------+
+    |
+  'self_destruct': event 10
+    |
+    | 1071 |     free_pool(cinfo, pool);
+    |      |     ^~~~~~~~~~~~~~~~~~~~~~
+    |      |     |
+    |      |     (10) returning to 'self_destruct' from 'free_pool'
+    |
+  'self_destruct': events 11-13
+    |
+    | 1070 |   for (pool = JPOOL_NUMPOOLS - 1; pool >= JPOOL_PERMANENT; pool--) {
+    | 1071 |     free_pool(cinfo, pool);
+    |      |     ~~~~~~~~~~~~~~~~~~~~~~              
+    |      |     |
+    |      |     (12) ...to here
+    |      |     (13) calling 'free_pool' from 'self_destruct'
+    |
+    +--> 'free_pool': event 14
+           |
+           |  991 | free_pool(j_common_ptr cinfo, int pool_id)
+           |      | ^~~~~~~~~
+           |      | |
+           |      | (14) entry to 'free_pool'
+           |
+         'free_pool': event 15
+           |
+           | 1029 |   mem->large_list[pool_id] = NULL;
+           |      |                            ^
+           |      |                            |
+           |      |                            (15) 'lhdr_ptr' is NULL
+           |
+         'free_pool': event 16
+           |
+           | 1029 |   mem->large_list[pool_id] = NULL;
+           |      |                            ^
+           |      |                            |
+           |      |                            (16) 'lhdr_ptr' is NULL
+           |
+         'free_pool': event 17
+           |
+           | 1029 |   mem->large_list[pool_id] = NULL;
+           |      |                            ^
+           |      |                            |
+           |      |                            (17) 'lhdr_ptr' is NULL
+           |
+         'free_pool': events 18-20
+           |
+           | 1031 |   while (lhdr_ptr != NULL) {
+           |      |                   ^
+           |      |                   |
+           |      |                   (18) following 'true' branch (when 'lhdr_ptr' is non-NULL)...
+           | 1032 |     large_pool_ptr next_lhdr_ptr = lhdr_ptr->next;
+           |      |                    ~~~~~~~~~~~~~
+           |      |                    |
+           |      |                    (19) ...to here
+           |      |                    (20) dereference of NULL 'lhdr_ptr'
+           |
+/tmp/gcc_sg_work/src-v1590-blind/jmemmgr.c:1046:20: warning: dereference of NULL 'shdr_ptr' [CWE-476] [-Wanalyzer-null-dereference]
+ 1046 |     small_pool_ptr next_shdr_ptr = shdr_ptr->next;
+      |                    ^~~~~~~~~~~~~
+  'self_destruct': event 1
+    |
+    | 1062 | self_destruct(j_common_ptr cinfo)
+    |      | ^~~~~~~~~~~~~
+    |      | |
+    |      | (1) entry to 'self_destruct'
+    |
+  'self_destruct': events 2-4
+    |
+    | 1070 |   for (pool = JPOOL_NUMPOOLS - 1; pool >= JPOOL_PERMANENT; pool--) {
+    | 1071 |     free_pool(cinfo, pool);
+    |      |     ~~~~~~~~~~~~~~~~~~~~~~              
+    |      |     |
+    |      |     (3) ...to here
+    |      |     (4) calling 'free_pool' from 'self_destruct'
+    |
+    +--> 'free_pool': events 5-9
+           |
+           |  991 | free_pool(j_common_ptr cinfo, int pool_id)
+           |      | ^~~~~~~~~
+           |      | |
+           |      | (5) entry to 'free_pool'
+           |......
+           |  998 |   if (pool_id < 0 || pool_id >= JPOOL_NUMPOOLS)
+           |      |      ~
+           |      |      |
+           |      |      (6) following 'false' branch...
+           |......
+           | 1007 |   if (pool_id == JPOOL_IMAGE) {
+           |      |      ~
+           |      |      |
+           |      |      (7) ...to here
+           |      |      (8) following 'true' branch (when 'pool_id == 1')...
+           |......
+           | 1011 |     for (sptr = mem->virt_sarray_list; sptr != NULL; sptr = sptr->next) {
+           |      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           |      |               |
+           |      |               (9) ...to here
+           |
+    <------+
+    |
+  'self_destruct': event 10
+    |
+    | 1071 |     free_pool(cinfo, pool);
+    |      |     ^~~~~~~~~~~~~~~~~~~~~~
+    |      |     |
+    |      |     (10) returning to 'self_destruct' from 'free_pool'
+    |
+  'self_destruct': events 11-13
+    |
+    | 1070 |   for (pool = JPOOL_NUMPOOLS - 1; pool >= JPOOL_PERMANENT; pool--) {
+    | 1071 |     free_pool(cinfo, pool);
+    |      |     ~~~~~~~~~~~~~~~~~~~~~~              
+    |      |     |
+    |      |     (12) ...to here
+    |      |     (13) calling 'free_pool' from 'self_destruct'
+    |
+    +--> 'free_pool': event 14
+           |
+           |  991 | free_pool(j_common_ptr cinfo, int pool_id)
+           |      | ^~~~~~~~~
+           |      | |
+           |      | (14) entry to 'free_pool'
+           |
+         'free_pool': event 15
+           |
+           | 1043 |   mem->small_list[pool_id] = NULL;
+           |      |                            ^
+           |      |                            |
+           |      |                            (15) 'shdr_ptr' is NULL
+           |
+         'free_pool': event 16
+           |
+           | 1043 |   mem->small_list[pool_id] = NULL;
+           |      |                            ^
+           |      |                            |
+           |      |                            (16) 'shdr_ptr' is NULL
+           |
+         'free_pool': event 17
+           |
+           | 1043 |   mem->small_list[pool_id] = NULL;
+           |      |                            ^
+           |      |                            |
+           |      |                            (17) 'shdr_ptr' is NULL
+           |
+         'free_pool': events 18-20
+           |
+           | 1045 |   while (shdr_ptr != NULL) {
+           |      |                   ^
+           |      |                   |
+           |      |                   (18) following 'true' branch (when 'shdr_ptr' is non-NULL)...
+           | 1046 |     small_pool_ptr next_shdr_ptr = shdr_ptr->next;
+           |      |                    ~~~~~~~~~~~~~
+           |      |                    |
+           |      |                    (19) ...to here
+           |      |                    (20) dereference of NULL 'shdr_ptr'
+           |
+/tmp/gcc_sg_work/src-v1590-blind/jmemmgr.c: In function 'free_pool':
+/tmp/gcc_sg_work/src-v1590-blind/jmemmgr.c:1032:20: warning: dereference of NULL 'lhdr_ptr' [CWE-476] [-Wanalyzer-null-dereference]
+ 1032 |     large_pool_ptr next_lhdr_ptr = lhdr_ptr->next;
+      |                    ^~~~~~~~~~~~~
+  'self_destruct': event 1
+    |
+    | 1062 | self_destruct(j_common_ptr cinfo)
+    |      | ^~~~~~~~~~~~~
+    |      | |
+    |      | (1) entry to 'self_destruct'
+    |
+  'self_destruct': events 2-4
+    |
+    | 1070 |   for (pool = JPOOL_NUMPOOLS - 1; pool >= JPOOL_PERMANENT; pool--) {
+    | 1071 |     free_pool(cinfo, pool);
+    |      |     ~~~~~~~~~~~~~~~~~~~~~~              
+    |      |     |
+    |      |     (3) ...to here
+    |      |     (4) calling 'free_pool' from 'self_destruct'
+    |
+    +--> 'free_pool': events 5-9
+           |
+           |  991 | free_pool(j_common_ptr cinfo, int pool_id)
+           |      | ^~~~~~~~~
+           |      | |
+           |      | (5) entry to 'free_pool'
+           |......
+           |  998 |   if (pool_id < 0 || pool_id >= JPOOL_NUMPOOLS)
+           |      |      ~
+           |      |      |
+           |      |      (6) following 'false' branch...
+           |......
+           | 1007 |   if (pool_id == JPOOL_IMAGE) {
+           |      |      ~
+           |      |      |
+           |      |      (7) ...to here
+           |      |      (8) following 'true' branch (when 'pool_id == 1')...
+           |......
+           | 1011 |     for (sptr = mem->virt_sarray_list; sptr != NULL; sptr = sptr->next) {
+           |      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           |      |               |
+           |      |               (9) ...to here
+           |
+    <------+
+    |
+  'self_destruct': event 10
+    |
+    | 1071 |     free_pool(cinfo, pool);
+    |      |     ^~~~~~~~~~~~~~~~~~~~~~
+    |      |     |
+    |      |     (10) returning to 'self_destruct' from 'free_pool'
+    |
+  'self_destruct': events 11-13
+    |
+    | 1070 |   for (pool = JPOOL_NUMPOOLS - 1; pool >= JPOOL_PERMANENT; pool--) {
+    | 1071 |     free_pool(cinfo, pool);
+    |      |     ~~~~~~~~~~~~~~~~~~~~~~              
+    |      |     |
+    |      |     (12) ...to here
+    |      |     (13) calling 'free_pool' from 'self_destruct'
+    |
+    +--> 'free_pool': event 14
+           |
+           |  991 | free_pool(j_common_ptr cinfo, int pool_id)
+           |      | ^~~~~~~~~
+           |      | |
+           |      | (14) entry to 'free_pool'
+           |
+         'free_pool': event 15
+           |
+           | 1029 |   mem->large_list[pool_id] = NULL;
+           |      |                            ^
+           |      |                            |
+           |      |                            (15) 'lhdr_ptr' is NULL
+           |
+         'free_pool': event 16
+           |
+           | 1029 |   mem->large_list[pool_id] = NULL;
+           |      |                            ^
+           |      |                            |
+           |      |                            (16) 'lhdr_ptr' is NULL
+           |
+         'free_pool': event 17
+           |
+           | 1029 |   mem->large_list[pool_id] = NULL;
+           |      |                            ^
+           |      |                            |
+           |      |                            (17) 'lhdr_ptr' is NULL
+           |
+         'free_pool': events 18-20
+           |
+           | 1031 |   while (lhdr_ptr != NULL) {
+           |      |                   ^
+           |      |                   |
+           |      |                   (18) following 'true' branch (when 'lhdr_ptr' is non-NULL)...
+           | 1032 |     large_pool_ptr next_lhdr_ptr = lhdr_ptr->next;
+           |      |                    ~~~~~~~~~~~~~
+           |      |                    |
+           |      |                    (19) ...to here
+           |      |                    (20) dereference of NULL 'lhdr_ptr'
+           |
+/tmp/gcc_sg_work/src-v1590-blind/jmemmgr.c:1046:20: warning: dereference of NULL 'shdr_ptr' [CWE-476] [-Wanalyzer-null-dereference]
+ 1046 |     small_pool_ptr next_shdr_ptr = shdr_ptr->next;
+      |                    ^~~~~~~~~~~~~
+  'self_destruct': event 1
+    |
+    | 1062 | self_destruct(j_common_ptr cinfo)
+    |      | ^~~~~~~~~~~~~
+    |      | |
+    |      | (1) entry to 'self_destruct'
+    |
+  'self_destruct': events 2-4
+    |
+    | 1070 |   for (pool = JPOOL_NUMPOOLS - 1; pool >= JPOOL_PERMANENT; pool--) {
+    | 1071 |     free_pool(cinfo, pool);
+    |      |     ~~~~~~~~~~~~~~~~~~~~~~              
+    |      |     |
+    |      |     (3) ...to here
+    |      |     (4) calling 'free_pool' from 'self_destruct'
+    |
+    +--> 'free_pool': events 5-9
+           |
+           |  991 | free_pool(j_common_ptr cinfo, int pool_id)
+           |      | ^~~~~~~~~
+           |      | |
+           |      | (5) entry to 'free_pool'
+           |......
+           |  998 |   if (pool_id < 0 || pool_id >= JPOOL_NUMPOOLS)
+           |      |      ~
+           |      |      |
+           |      |      (6) following 'false' branch...
+           |......
+           | 1007 |   if (pool_id == JPOOL_IMAGE) {
+           |      |      ~
+           |      |      |
+           |      |      (7) ...to here
+           |      |      (8) following 'true' branch (when 'pool_id == 1')...
+           |......
+           | 1011 |     for (sptr = mem->virt_sarray_list; sptr != NULL; sptr = sptr->next) {
+           |      |          ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+           |      |               |
+           |      |               (9) ...to here
+           |
+    <------+
+    |
+  'self_destruct': event 10
+    |
+    | 1071 |     free_pool(cinfo, pool);
+    |      |     ^~~~~~~~~~~~~~~~~~~~~~
+    |      |     |
+    |      |     (10) returning to 'self_destruct' from 'free_pool'
+    |
+  'self_destruct': events 11-13
+    |
+    | 1070 |   for (pool = JPOOL_NUMPOOLS - 1; pool >= JPOOL_PERMANENT; pool--) {
+    | 1071 |     free_pool(cinfo, pool);
+    |      |     ~~~~~~~~~~~~~~~~~~~~~~              
+    |      |     |
+    |      |     (12) ...to here
+    |      |     (13) calling 'free_pool' from 'self_destruct'
+    |
+    +--> 'free_pool': event 14
+           |
+           |  991 | free_pool(j_common_ptr cinfo, int pool_id)
+           |      | ^~~~~~~~~
+           |      | |
+           |      | (14) entry to 'free_pool'
+           |
+         'free_pool': event 15
+           |
+           | 1043 |   mem->small_list[pool_id] = NULL;
+           |      |                            ^
+           |      |                            |
+           |      |                            (15) 'shdr_ptr' is NULL
+           |
+         'free_pool': event 16
+           |
+           | 1043 |   mem->small_list[pool_id] = NULL;
+           |      |                            ^
+           |      |                            |
+           |      |                            (16) 'shdr_ptr' is NULL
+           |
+         'free_pool': event 17
+           |
+           | 1043 |   mem->small_list[pool_id] = NULL;
+           |      |                            ^
+           |      |                            |
+           |      |                            (17) 'shdr_ptr' is NULL
+           |
+         'free_pool': events 18-20
+           |
+           | 1045 |   while (shdr_ptr != NULL) {
+           |      |                   ^
+           |      |                   |
+           |      |                   (18) following 'true' branch (when 'shdr_ptr' is non-NULL)...
+           | 1046 |     small_pool_ptr next_shdr_ptr = shdr_ptr->next;
+           |      |                    ~~~~~~~~~~~~~
+           |      |                    |
+           |      |                    (19) ...to here
+           |      |                    (20) dereference of NULL 'shdr_ptr'
+           |
+[ 70%] Building C object CMakeFiles/jpeg-static.dir/jmemnobs.c.o
+[ 70%] Building C object CMakeFiles/turbojpeg-static.dir/jmemnobs.c.o
+[ 70%] Building C object CMakeFiles/jpeg-static.dir/jaricom.c.o
+[ 71%] Building C object CMakeFiles/turbojpeg-static.dir/jaricom.c.o
+[ 72%] Building C object CMakeFiles/jpeg-static.dir/jcarith.c.o
+[ 73%] Building C object CMakeFiles/turbojpeg-static.dir/jcarith.c.o
+[ 74%] Building C object CMakeFiles/jpeg-static.dir/jdarith.c.o
+[ 74%] Building C object CMakeFiles/turbojpeg-static.dir/jdarith.c.o
+[ 74%] Linking C static library libjpeg.a
+[ 75%] Building C object CMakeFiles/turbojpeg-static.dir/turbojpeg.c.o
+[ 75%] Built target jpeg-static
+[ 76%] Building C object CMakeFiles/turbojpeg-static.dir/transupp.c.o
+[ 76%] Building C object CMakeFiles/turbojpeg-static.dir/jdatadst-tj.c.o
+In file included from /tmp/gcc_sg_work/src-v1590-blind/jpeglib.h:31,
+                 from /tmp/gcc_sg_work/src-v1590-blind/jdatadst-tj.c:23:
+/tmp/gcc_sg_work/src-v1590-blind/jdatadst-tj.c: In function 'empty_mem_output_buffer':
+/tmp/gcc_sg_work/src-v1590-blind/jmorecfg.h:248:17: warning: leak of 'nextbuffer' [CWE-401] [-Wanalyzer-malloc-leak]
+  248 | #define TRUE    1
+      |                 ^
+/tmp/gcc_sg_work/src-v1590-blind/jdatadst-tj.c:115:10: note: in expansion of macro 'TRUE'
+  115 |   return TRUE;
+      |          ^~~~
+  'empty_mem_output_buffer': events 1-3
+    |
+    |   97 |   nextbuffer = (JOCTET *)malloc(nextsize);
+    |      |                          ^~~~~~~~~~~~~~~~
+    |      |                          |
+    |      |                          (1) allocated here
+    |   98 | 
+    |   99 |   if (nextbuffer == NULL)
+    |      |      ~                    
+    |      |      |
+    |      |      (2) assuming 'nextbuffer' is non-NULL
+    |      |      (3) following 'false' branch (when 'nextbuffer' is non-NULL)...
+    |
+  'empty_mem_output_buffer': event 4
+    |
+    |  102 |   MEMCOPY(nextbuffer, dest->buffer, dest->bufsize);
+/tmp/gcc_sg_work/src-v1590-blind/jinclude.h:75:56: note: in definition of macro 'MEMCOPY'
+    |   75 |   memcpy((void *)(dest), (const void *)(src), (size_t)(size))
+    |      |                                                        ^~~~
+    |
+  'empty_mem_output_buffer': event 5
+    |
+    |/tmp/gcc_sg_work/src-v1590-blind/jmorecfg.h:248:17:
+    |  248 | #define TRUE    1
+    |      |                 ^
+    |      |                 |
+    |      |                 (5) 'nextbuffer' leaks here; was allocated at (1)
+/tmp/gcc_sg_work/src-v1590-blind/jdatadst-tj.c:115:10: note: in expansion of macro 'TRUE'
+    |  115 |   return TRUE;
+    |      |          ^~~~
+    |
+[ 76%] Building C object CMakeFiles/cjpeg-static.dir/cjpeg.c.o
+[ 77%] Building C object CMakeFiles/turbojpeg-static.dir/jdatasrc-tj.c.o
+[ 78%] Building C object CMakeFiles/turbojpeg-static.dir/rdbmp.c.o
+[ 78%] Building C object CMakeFiles/turbojpeg-static.dir/rdppm.c.o
+In function 'main':
+/tmp/gcc_sg_work/src-v1590-blind/cjpeg.c:637:23: warning: dereference of NULL 'src_mgr' [CWE-476] [-Wanalyzer-null-dereference]
+  637 |   src_mgr->input_file = input_file;
+      |   ~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~
+  'main': events 1-2
+    |
+    |  504 | main(int argc, char **argv)
+    |      | ^~~~
+    |      | |
+    |      | (1) entry to 'main'
+    |......
+    |  554 |   file_index = parse_switches(&cinfo, argc, argv, 0, FALSE);
+    |      |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |                |
+    |      |                (2) calling 'parse_switches' from 'main'
+    |
+    +--> 'parse_switches': events 3-5
+           |
+           |  218 | parse_switches(j_compress_ptr cinfo, int argc, char **argv,
+           |      | ^~~~~~~~~~~~~~
+           |      | |
+           |      | (3) entry to 'parse_switches'
+           |......
+           |  463 |   if (for_real) {
+           |      |      ~
+           |      |      |
+           |      |      (4) following 'false' branch (when 'for_real == 0')...
+           |......
+           |  495 |   return argn;                  /* return index of next arg (file name) */
+           |      |          ~~~~
+           |      |          |
+           |      |          (5) ...to here
+           |
+    <------+
+    |
+  'main': events 6-17
+    |
+    |  554 |   file_index = parse_switches(&cinfo, argc, argv, 0, FALSE);
+    |      |                ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |                |
+    |      |                (6) returning to 'main' from 'parse_switches'
+    |......
+    |  576 |   if (file_index < argc - 1) {
+    |      |      ~          
+    |      |      |
+    |      |      (7) following 'false' branch...
+    |......
+    |  583 |   if (file_index < argc) {
+    |      |      ~          
+    |      |      |
+    |      |      (8) ...to here
+    |      |      (9) following 'false' branch (when 'argc <= file_index')...
+    |......
+    |  590 |     input_file = read_stdin();
+    |      |                  ~~~~~~~~~~~~
+    |      |                  |
+    |      |                  (10) ...to here
+    |......
+    |  594 |   if (outfilename != NULL) {
+    |      |      ~          
+    |      |      |
+    |      |      (11) following 'false' branch...
+    |......
+    |  599 |   } else if (!memdst) {
+    |      |             ~~~~~~~~
+    |      |             ||
+    |      |             |(12) ...to here
+    |      |             (13) following 'true' branch...
+    |  600 |     /* default output file is stdout */
+    |  601 |     output_file = write_stdout();
+    |      |                   ~~~~~~~~~~~~~~
+    |      |                   |
+    |      |                   (14) ...to here
+    |......
+    |  604 |   if (icc_filename != NULL) {
+    |      |      ~          
+    |      |      |
+    |      |      (15) following 'false' branch...
+    |......
+    |  636 |   src_mgr = select_file_type(&cinfo, input_file);
+    |      |             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |             |
+    |      |             (16) ...to here
+    |      |             (17) calling 'select_file_type' from 'main'
+    |
+    +--> 'select_file_type': events 18-22
+           |
+           |   90 | select_file_type(j_compress_ptr cinfo, FILE *infile)
+           |      | ^~~~~~~~~~~~~~~~
+           |      | |
+           |      | (18) entry to 'select_file_type'
+           |......
+           |   94 |   if (is_targa) {
+           |      |      ~
+           |      |      |
+           |      |      (19) following 'false' branch...
+           |......
+           |  102 |   if ((c = getc(infile)) == EOF)
+           |      |            ~~~~~~~~~~~~
+           |      |            |
+           |      |            (20) ...to here
+           |......
+           |  107 |   switch (c) {
+           |      |   ~~~~~~
+           |      |   |
+           |      |   (21) following 'default:' branch...
+           |......
+           |  128 |   default:
+           |      |   ~~~~~~~
+           |      |   |
+           |      |   (22) ...to here
+           |
+    <------+
+    |
+  'main': events 23-24
+    |
+    |  636 |   src_mgr = select_file_type(&cinfo, input_file);
+    |      |             ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |             |
+    |      |             (23) return of NULL to 'main' from 'select_file_type'
+    |  637 |   src_mgr->input_file = input_file;
+    |      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |                       |
+    |      |                       (24) dereference of NULL 'src_mgr'
+    |
+[ 79%] Building C object CMakeFiles/cjpeg-static.dir/cdjpeg.c.o
+[ 79%] Building C object CMakeFiles/cjpeg-static.dir/rdgif.c.o
+[ 80%] Building C object CMakeFiles/cjpeg-static.dir/rdppm.c.o
+[ 81%] Building C object CMakeFiles/turbojpeg-static.dir/wrbmp.c.o
+[ 82%] Building C object CMakeFiles/turbojpeg-static.dir/wrppm.c.o
+[ 83%] Building C object CMakeFiles/cjpeg-static.dir/rdswitch.c.o
+[ 83%] Linking C static library libturbojpeg.a
+[ 83%] Built target turbojpeg-static
+[ 83%] Building C object CMakeFiles/cjpeg-static.dir/rdbmp.c.o
+[ 83%] Building C object CMakeFiles/djpeg-static.dir/djpeg.c.o
+[ 84%] Building C object CMakeFiles/cjpeg-static.dir/rdtarga.c.o
+[ 85%] Linking C executable cjpeg-static
+[ 85%] Built target cjpeg-static
+[ 86%] Building C object CMakeFiles/djpeg-static.dir/cdjpeg.c.o
+[ 87%] Building C object CMakeFiles/jpegtran-static.dir/jpegtran.c.o
+[ 88%] Building C object CMakeFiles/jpegtran-static.dir/cdjpeg.c.o
+[ 88%] Building C object CMakeFiles/jpegtran-static.dir/rdswitch.c.o
+[ 89%] Building C object CMakeFiles/jpegtran-static.dir/transupp.c.o
+/tmp/gcc_sg_work/src-v1590-blind/djpeg.c: In function 'main':
+/tmp/gcc_sg_work/src-v1590-blind/djpeg.c:676:25: warning: dereference of NULL 'dest_mgr' [CWE-476] [-Wanalyzer-null-dereference]
+  676 |   dest_mgr->output_file = output_file;
+      |   ~~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
+  'main': events 1-9
+    |
+    |  576 |   if (file_index < argc - 1) {
+    |      |      ^
+    |      |      |
+    |      |      (1) following 'false' branch...
+    |......
+    |  583 |   if (file_index < argc) {
+    |      |      ~
+    |      |      |
+    |      |      (2) ...to here
+    |......
+    |  594 |   if (outfilename != NULL) {
+    |      |      ~
+    |      |      |
+    |      |      (3) following 'false' branch...
+    |......
+    |  601 |     output_file = write_stdout();
+    |      |                   ~~~~~~~~~~~~~~
+    |      |                   |
+    |      |                   (4) ...to here
+    |......
+    |  610 |   if (memsrc) {
+    |      |      ~
+    |      |      |
+    |      |      (5) following 'false' branch...
+    |......
+    |  632 |     jpeg_stdio_src(&cinfo, input_file);
+    |      |     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |     |
+    |      |     (6) ...to here
+    |......
+    |  643 |   switch (requested_fmt) {
+    |      |   ~~~~~~
+    |      |   |
+    |      |   (7) following 'default:' branch...
+    |......
+    |  672 |   default:
+    |      |   ~~~~~~~
+    |      |   |
+    |      |   (8) ...to here
+    |......
+    |  676 |   dest_mgr->output_file = output_file;
+    |      |   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+    |      |                         |
+    |      |                         (9) dereference of NULL 'dest_mgr'
+    |
+[ 90%] Building C object CMakeFiles/djpeg-static.dir/rdcolmap.c.o
+[ 90%] Building C object CMakeFiles/djpeg-static.dir/rdswitch.c.o
+[ 91%] Building C object CMakeFiles/djpeg-static.dir/wrgif.c.o
+[ 92%] Building C object CMakeFiles/djpeg-static.dir/wrppm.c.o
+[ 92%] Building C object CMakeFiles/djpeg-static.dir/wrbmp.c.o
+[ 93%] Linking C executable jpegtran-static
+[ 93%] Built target jpegtran-static
+[ 94%] Building C object CMakeFiles/djpeg-static.dir/wrtarga.c.o
+[ 95%] Building C object CMakeFiles/tjunittest-static.dir/tjunittest.c.o
+[ 96%] Linking C executable djpeg-static
+[ 96%] Built target djpeg-static
+[ 96%] Building C object CMakeFiles/tjunittest-static.dir/tjutil.c.o
+[ 97%] Building C object CMakeFiles/tjbench-static.dir/tjbench.c.o
+/tmp/gcc_sg_work/src-v1590-blind/tjbench.c: In function 'decomp':
+/tmp/gcc_sg_work/src-v1590-blind/tjbench.c:155:29: warning: '%d' directive output may be truncated writing between 1 and 10 bytes into a region of size 4 [-Wformat-truncation=]
+  155 |     snprintf(qualStr, 6, "_Q%d", jpegQual);
+      |                             ^~
+/tmp/gcc_sg_work/src-v1590-blind/tjbench.c:155:26: note: directive argument in the range [1, 2147483647]
+  155 |     snprintf(qualStr, 6, "_Q%d", jpegQual);
+      |                          ^~~~~~
+In file included from /usr/include/stdio.h:980,
+                 from /tmp/gcc_sg_work/src-v1590-blind/tjbench.c:29:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: '__builtin___snprintf_chk' output between 4 and 13 bytes into a destination of size 6
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+[ 97%] Building C object CMakeFiles/tjbench-static.dir/tjutil.c.o
+[ 98%] Linking C executable tjbench-static
+[ 99%] Building C object CMakeFiles/tjunittest-static.dir/md5/md5.c.o
+[ 99%] Built target tjbench-static
+[100%] Building C object CMakeFiles/tjunittest-static.dir/md5/md5hl.c.o
+[100%] Linking C executable tjunittest-static
+[100%] Built target tjunittest-static

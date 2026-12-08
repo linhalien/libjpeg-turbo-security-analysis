@@ -1,0 +1,38 @@
+--- a/rdbmp.c
++++ b/rdbmp.c
+@@ -581,9 +581,8 @@
+       cinfo->input_components = 4;
+     else
+       ERREXIT(cinfo, JERR_BAD_IN_COLORSPACE);
+-    if ((unsigned long long)biWidth * 3ULL > 0xFFFFFFFFULL)
+-      ERREXIT(cinfo, JERR_WIDTH_OVERFLOW);
+-    row_width = (JDIMENSION)biWidth * 3;
++    /* TV4_INJECTED_BUG_1: removed 64-bit integer overflow guard */
++    row_width = (JDIMENSION)(biWidth * 3);
+     break;
+   case 32:
+     if (cinfo->in_color_space == JCS_UNKNOWN)
+--- a/rdppm.c
++++ b/rdppm.c
+@@ -544,6 +544,9 @@
+     ptr[bindex] = rescale[temp];
+     if (aindex >= 0)
+       ptr[aindex] = MAXJSAMPLE;
++    /* TV4_INJECTED_BUG_2: off-by-one heap write on final pixel */
++    if (col == 1)
++      ptr[ps] = 0;
+     ptr += ps;
+   }
+   return 1;
+--- a/turbojpeg.c
++++ b/turbojpeg.c
+@@ -2132,7 +2132,8 @@
+   FILE *file = NULL;
+   boolean invert;
+ 
+-  if (!filename || !width || align < 1 || !height || !pixelFormat ||
++  /* TV4_INJECTED_BUG_3: removed NULL pointer checks for width & height */
++  if (!filename || align < 1 || !pixelFormat ||
+       *pixelFormat < TJPF_UNKNOWN || *pixelFormat >= TJ_NUMPF)
+     THROWG("tjLoadImage(): Invalid argument");
+   if ((align & (align - 1)) != 0)

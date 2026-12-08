@@ -1,0 +1,23 @@
+# Extends the base fuzzing image (docker/Dockerfile) with HonggFuzz and plotting tools for TV2.
+# Build base first: docker build -t libjpeg-fuzz-env -f docker/Dockerfile .
+# Then build this:  docker build -t libjpeg-tv2-env -f docker/Dockerfile.tv2 .
+FROM libjpeg-fuzz-env
+
+ENV DEBIAN_FRONTEND=noninteractive
+ENV PYTHONPATH="/usr/lib/python3/dist-packages"
+ENV HFUZZ_DIR=/opt/honggfuzz
+
+RUN apt-get update && apt-get install -y \
+    libunwind-dev \
+    libblocksruntime-dev \
+    binutils-dev \
+    pkg-config \
+    python3-matplotlib \
+    python3-pandas \
+    && rm -rf /var/lib/apt/lists/*
+
+RUN git clone --depth 1 https://github.com/google/honggfuzz.git /opt/honggfuzz \
+    && make -C /opt/honggfuzz -j"$(nproc)" \
+    && cp /opt/honggfuzz/honggfuzz /opt/honggfuzz/hfuzz_cc/hfuzz-clang /opt/honggfuzz/hfuzz_cc/hfuzz-clang++ /usr/local/bin/
+
+WORKDIR /workspace

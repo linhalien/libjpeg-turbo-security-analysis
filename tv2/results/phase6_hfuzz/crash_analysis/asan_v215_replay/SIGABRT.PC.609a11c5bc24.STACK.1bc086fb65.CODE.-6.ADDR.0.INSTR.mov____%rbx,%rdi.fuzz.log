@@ -1,3 +1,0 @@
-[+] Calling tjLoadImage with TJPF_GRAY
-[+] Input: /workspace/tv2/results/phase6_hfuzz/crash_analysis/honggfuzz_crashes/SIGABRT.PC.609a11c5bc24.STACK.1bc086fb65.CODE.-6.ADDR.0.INSTR.mov____%rbx,%rdi.fuzz
-[-] tjLoadImage returned NULL

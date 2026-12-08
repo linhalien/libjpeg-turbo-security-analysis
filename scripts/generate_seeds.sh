@@ -1,32 +1,40 @@
 #!/usr/bin/env bash
+# Generate clean <1KB benign seeds per CLI target + deterministic PoCs / near-PoCs.
 set -euo pipefail
 
-SEED_DIR="/workspace/seeds/common"
-mkdir -p "${SEED_DIR}"
+ROOT_DIR="${ROOT_DIR:-/workspace}"
+CJPEG_DIR="${ROOT_DIR}/seeds/cjpeg"
+TGA_DIR="${ROOT_DIR}/seeds/cjpeg_targa"
+JPEG_DIR="${ROOT_DIR}/seeds/jpeg"
 
-echo "[*] Generating common benign seeds (< 1KB each)..."
+mkdir -p "${CJPEG_DIR}" "${TGA_DIR}" "${JPEG_DIR}"
 
-# 1. 8-bit Palette BMP (16x16)
-convert -size 16x16 xc:red -colors 256 -type Palette "BMP3:${SEED_DIR}/seed_8bit_palette.bmp"
+echo "[*] Generating benign cjpeg seeds (< 1KB each)..."
+convert -size 16x16 xc:red -colors 256 -type Palette "BMP3:${CJPEG_DIR}/seed_8bit_palette.bmp"
+convert -size 8x8 gradient:red-green -depth 8 -type TrueColor "BMP3:${CJPEG_DIR}/seed_24bit.bmp"
+convert -size 16x16 gradient:blue-yellow -depth 8 "PPM:${CJPEG_DIR}/seed_ppm_8bit.ppm"
+convert -size 10x10 gradient:red-green -depth 16 "PPM:${CJPEG_DIR}/seed_ppm_16bit.ppm"
+convert -size 16x16 gradient:black-white -depth 8 "PGM:${CJPEG_DIR}/seed_pgm_8bit.pgm"
+convert -size 16x16 gradient:black-white -depth 16 "PGM:${CJPEG_DIR}/seed_pgm_16bit.pgm"
 
-# 2. Binary PPM (P6) 8-bit (16x16)
-convert -size 16x16 gradient:blue-yellow -depth 8 "PPM:${SEED_DIR}/seed_ppm_8bit.ppm"
+echo "[*] Generating benign Targa seeds (< 1KB each)..."
+convert -size 8x8 xc:blue "TGA:${TGA_DIR}/seed_uncompressed.tga"
+convert -size 8x8 gradient:red-blue -compress RLE "TGA:${TGA_DIR}/seed_rle.tga"
 
-# 3. Binary PPM (P6) 16-bit (10x10 -> ~615 bytes)
-convert -size 10x10 gradient:red-green -depth 16 "PPM:${SEED_DIR}/seed_ppm_16bit.ppm"
+echo "[*] Generating benign JPEG seeds (< 1KB each) for djpeg and jpegtran..."
+convert -size 16x16 gradient:red-blue -sampling-factor 4:2:0 -quality 50 "JPG:${JPEG_DIR}/seed_420.jpg"
+convert -size 16x16 gradient:green-yellow -sampling-factor 4:2:2 -quality 50 "JPG:${JPEG_DIR}/seed_422.jpg"
+convert -size 16x16 gradient:black-white -interlace Plane -quality 50 "JPG:${JPEG_DIR}/seed_prog.jpg"
 
-# 4. Binary PGM (P5) 8-bit (16x16)
-convert -size 16x16 gradient:black-white -depth 8 "PGM:${SEED_DIR}/seed_pgm_8bit.pgm"
+echo "[*] Generating low-maxval PPM, minimal CLI PoCs, and non-crashing near-PoCs..."
+python3 "${ROOT_DIR}/scripts/generate_cli_pocs.py" --root "${ROOT_DIR}"
 
-# 5. Binary PGM (P5) 16-bit (16x16 -> ~527 bytes)
-convert -size 16x16 gradient:black-white -depth 16 "PGM:${SEED_DIR}/seed_pgm_16bit.pgm"
-
-echo "[*] Checking seed sizes (must be < 1024 bytes):"
-for f in "${SEED_DIR}"/*; do
-    sz=$(wc -c < "$f")
-    echo "    $(basename "$f"): ${sz} bytes"
-    if [ "${sz}" -ge 1024 ]; then
-        echo "[!] WARNING: $(basename "$f") is >= 1024 bytes!"
-    fi
+echo "[*] Checking all seed sizes:"
+for dir in "${CJPEG_DIR}" "${TGA_DIR}" "${JPEG_DIR}" "${ROOT_DIR}/seeds/near_poc" "${ROOT_DIR}/seeds/poc_targeted"; do
+    echo "  Directory: ${dir}"
+    for f in "${dir}"/*; do
+        [ -f "$f" ] || continue
+        sz=$(wc -c < "$f")
+        echo "    $(basename "$f"): ${sz} bytes"
+    done
 done
-echo "[+] Common seeds ready in ${SEED_DIR}"

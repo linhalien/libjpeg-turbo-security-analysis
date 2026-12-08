@@ -1,0 +1,897 @@
+scan-build: Using '/usr/bin/clang' for static analysis
+CMake Deprecation Warning at CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.5 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value or use a ...<max> suffix to tell
+  CMake that the project does not need compatibility with older versions.
+
+
+-- The C compiler identification is GNU 11.5.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/share/clang/scan-build-18/libexec/ccc-analyzer - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- CMAKE_BUILD_TYPE = Release
+-- VERSION = 1.5.90, BUILD = 20261202
+-- 64-bit build (x86_64)
+-- CMAKE_INSTALL_PREFIX = /opt/libjpeg-turbo
+-- CMAKE_INSTALL_BINDIR = bin (/opt/libjpeg-turbo/bin)
+-- CMAKE_INSTALL_DATAROOTDIR =  (/opt/libjpeg-turbo)
+-- CMAKE_INSTALL_DOCDIR = doc (/opt/libjpeg-turbo/doc)
+-- CMAKE_INSTALL_INCLUDEDIR = include (/opt/libjpeg-turbo/include)
+-- CMAKE_INSTALL_LIBDIR = lib64 (/opt/libjpeg-turbo/lib64)
+-- CMAKE_INSTALL_MANDIR = man (/opt/libjpeg-turbo/man)
+-- Shared libraries disabled (ENABLE_SHARED = 0)
+-- Static libraries enabled (ENABLE_STATIC = 1)
+-- 12-bit JPEG support disabled (WITH_12BIT = 0)
+-- Arithmetic decoding support enabled (WITH_ARITH_DEC = 1)
+-- Arithmetic encoding support enabled (WITH_ARITH_ENC = 1)
+-- TurboJPEG API library enabled (WITH_TURBOJPEG = 1)
+-- TurboJPEG Java wrapper disabled (WITH_JAVA = 0)
+-- In-memory source/destination managers enabled (WITH_MEM_SRCDST = 1)
+-- Emulating libjpeg API/ABI v6.2 (WITH_JPEG7 = 0, WITH_JPEG8 = 0)
+-- libjpeg API shared library version = 62.3.0
+-- Compiler flags =  -O3 -DNDEBUG
+-- Linker flags =  
+-- Looking for sys/types.h
+-- Looking for sys/types.h - found
+-- Looking for stdint.h
+-- Looking for stdint.h - found
+-- Looking for stddef.h
+-- Looking for stddef.h - found
+-- Check size of size_t
+-- Check size of size_t - done
+-- Check size of unsigned long
+-- Check size of unsigned long - done
+-- Performing Test HAVE_BUILTIN_CTZL
+-- Performing Test HAVE_BUILTIN_CTZL - Success
+-- Looking for include file locale.h
+-- Looking for include file locale.h - found
+-- Looking for include file stdlib.h
+-- Looking for include file stdlib.h - found
+-- Looking for include file sys/types.h
+-- Looking for include file sys/types.h - found
+-- Looking for memset
+-- Looking for memset - found
+-- Looking for memcpy
+-- Looking for memcpy - found
+-- Check size of unsigned char
+-- Check size of unsigned char - done
+-- Check size of unsigned short
+-- Check size of unsigned short - done
+-- Performing Test INCOMPLETE_TYPES
+-- Performing Test INCOMPLETE_TYPES - Success
+-- Compiler supports pointers to undefined structures.
+-- Performing Test RIGHT_SHIFT_IS_UNSIGNED
+-- Performing Test RIGHT_SHIFT_IS_UNSIGNED - Failed
+-- Performing Test __CHAR_UNSIGNED__
+-- Performing Test __CHAR_UNSIGNED__ - Failed
+-- Performing Test INLINE_WORKS
+-- Performing Test INLINE_WORKS - Success
+-- INLINE = __inline__ __attribute__((always_inline)) (FORCE_INLINE = 1)
+-- Performing Test HAVE_VERSION_SCRIPT
+-- Performing Test HAVE_VERSION_SCRIPT - Success
+-- Linker supports GNU-style version scripts
+-- SIMD extensions: None (WITH_SIMD = 0)
+-- FLOATTEST = 32bit
+-- RPM architecture = x86_64, DEB architecture = amd64
+-- Configuring done (14.0s)
+-- Generating done (0.0s)
+-- Build files have been written to: /tmp/static_work/sb-build-v1590
+scan-build: Analysis run complete.
+scan-build: Removing directory '/workspace/static/results/scan_build_v1590/2026-12-02-061239-356-1' because it contains no reports.
+scan-build: No bugs found.
+scan-build: Using '/usr/bin/clang' for static analysis
+[  1%] Building C object CMakeFiles/simd.dir/jsimd_none.c.o
+[  2%] Building C object CMakeFiles/rdjpgcom.dir/rdjpgcom.c.o
+[  2%] Built target simd
+[  3%] Building C object CMakeFiles/wrjpgcom.dir/wrjpgcom.c.o
+[  3%] Linking C executable rdjpgcom
+[  3%] Built target rdjpgcom
+[  3%] Building C object md5/CMakeFiles/md5cmp.dir/md5cmp.c.o
+[  4%] Building C object md5/CMakeFiles/md5cmp.dir/md5.c.o
+[  5%] Linking C executable wrjpgcom
+[  5%] Built target wrjpgcom
+[  5%] Building C object md5/CMakeFiles/md5cmp.dir/md5hl.c.o
+[  5%] Building C object CMakeFiles/jpeg-static.dir/jcapimin.c.o
+[  6%] Building C object CMakeFiles/jpeg-static.dir/jcapistd.c.o
+[  7%] Building C object CMakeFiles/jpeg-static.dir/jccoefct.c.o
+/tmp/static_work/libjpeg-turbo-v1590/md5/md5.c:171:37: warning: Out of bound access to memory after the end of 'PADDING' [alpha.security.ArrayBoundV2]
+  171 |       MD5Transform(context->state, &input[i]);
+      |                                     ^~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/md5/md5.c:178:56: warning: Out of bound access to memory after the end of 'PADDING' [alpha.security.ArrayBoundV2]
+  178 |   memcpy((void *)&context->buffer[idx], (const void *)&input[i], inputLen - i);
+      |                                                        ^~~~~~~~
+2 warnings generated.
+[  8%] Linking C executable md5cmp
+[  8%] Built target md5cmp
+[  8%] Building C object CMakeFiles/jpeg-static.dir/jccolor.c.o
+[  9%] Building C object CMakeFiles/turbojpeg-static.dir/jcapimin.c.o
+[ 10%] Building C object CMakeFiles/turbojpeg-static.dir/jcapistd.c.o
+[ 10%] Building C object CMakeFiles/turbojpeg-static.dir/jccoefct.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jccoefct.c:185:19: warning: Out of bound access to memory preceding the field 'MCU_buffer' [alpha.security.ArrayBoundV2]
+  185 |                   coef->MCU_buffer[blkn + bi - 1][0][0];
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jccoefct.c:194:17: warning: Out of bound access to memory preceding the field 'MCU_buffer' [alpha.security.ArrayBoundV2]
+  194 |                 coef->MCU_buffer[blkn - 1][0][0];
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jccoefct.c:374:24: warning: Array access results in an undefined pointer dereference [core.NullDereference]
+  374 |           buffer_ptr = buffer[ci][yindex + yoffset] + start_col;
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+3 warnings generated.
+[ 11%] Building C object CMakeFiles/jpeg-static.dir/jcdctmgr.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jccoefct.c:185:19: warning: Out of bound access to memory preceding the field 'MCU_buffer' [alpha.security.ArrayBoundV2]
+  185 |                   coef->MCU_buffer[blkn + bi - 1][0][0];
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jccoefct.c:194:17: warning: Out of bound access to memory preceding the field 'MCU_buffer' [alpha.security.ArrayBoundV2]
+  194 |                 coef->MCU_buffer[blkn - 1][0][0];
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jccoefct.c:374:24: warning: Array access results in an undefined pointer dereference [core.NullDereference]
+  374 |           buffer_ptr = buffer[ci][yindex + yoffset] + start_col;
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+3 warnings generated.
+[ 12%] Building C object CMakeFiles/turbojpeg-static.dir/jccolor.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jcdctmgr.c:106:5: warning: Value stored to 'val' is never read [deadcode.DeadStores]
+  106 |     val <<= 1;
+      |     ^       ~
+/tmp/static_work/libjpeg-turbo-v1590/jcdctmgr.c:251:12: warning: Out of bound access to memory after the end of the field 'quant_tbl_ptrs' [alpha.security.ArrayBoundV2]
+  251 |     qtbl = cinfo->quant_tbl_ptrs[qtblno];
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jcdctmgr.c:251:12: warning: Out of bound access to memory preceding the field 'quant_tbl_ptrs' [alpha.security.ArrayBoundV2]
+  251 |     qtbl = cinfo->quant_tbl_ptrs[qtblno];
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+3 warnings generated.
+[ 13%] Building C object CMakeFiles/jpeg-static.dir/jchuff.c.o
+[ 14%] Building C object CMakeFiles/turbojpeg-static.dir/jcdctmgr.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jcdctmgr.c:106:5: warning: Value stored to 'val' is never read [deadcode.DeadStores]
+  106 |     val <<= 1;
+      |     ^       ~
+/tmp/static_work/libjpeg-turbo-v1590/jcdctmgr.c:251:12: warning: Out of bound access to memory after the end of the field 'quant_tbl_ptrs' [alpha.security.ArrayBoundV2]
+  251 |     qtbl = cinfo->quant_tbl_ptrs[qtblno];
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jcdctmgr.c:251:12: warning: Out of bound access to memory preceding the field 'quant_tbl_ptrs' [alpha.security.ArrayBoundV2]
+  251 |     qtbl = cinfo->quant_tbl_ptrs[qtblno];
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+3 warnings generated.
+[ 14%] Building C object CMakeFiles/turbojpeg-static.dir/jchuff.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jchuff.c:177:11: warning: Out of bound access to memory after the end of the field 'dc_count_ptrs' [alpha.security.ArrayBoundV2]
+  177 |       if (entropy->dc_count_ptrs[dctbl] == NULL)
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jchuff.c:177:11: warning: Out of bound access to memory preceding the field 'dc_count_ptrs' [alpha.security.ArrayBoundV2]
+  177 |       if (entropy->dc_count_ptrs[dctbl] == NULL)
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jchuff.c:182:11: warning: Out of bound access to memory after the end of the field 'ac_count_ptrs' [alpha.security.ArrayBoundV2]
+  182 |       if (entropy->ac_count_ptrs[actbl] == NULL)
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jchuff.c:182:11: warning: Out of bound access to memory preceding the field 'ac_count_ptrs' [alpha.security.ArrayBoundV2]
+  182 |       if (entropy->ac_count_ptrs[actbl] == NULL)
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jchuff.c:251:14: warning: Array access (via field 'bits') results in a null pointer dereference [core.NullDereference]
+  251 |     i = (int)htbl->bits[l];
+      |              ^~~~~~~~~~~~~
+5 warnings generated.
+[ 14%] Building C object CMakeFiles/jpeg-static.dir/jcicc.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jcicc.c:100:32: warning: Dereference of null pointer (loaded from variable 'icc_data_ptr') [core.NullDereference]
+  100 |       jpeg_write_m_byte(cinfo, *icc_data_ptr);
+      |                                ^~~~~~~~~~~~~
+1 warning generated.
+[ 15%] Building C object CMakeFiles/jpeg-static.dir/jcinit.c.o
+[ 16%] Building C object CMakeFiles/jpeg-static.dir/jcmainct.c.o
+[ 16%] Building C object CMakeFiles/jpeg-static.dir/jcmarker.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jchuff.c:177:11: warning: Out of bound access to memory after the end of the field 'dc_count_ptrs' [alpha.security.ArrayBoundV2]
+  177 |       if (entropy->dc_count_ptrs[dctbl] == NULL)
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jchuff.c:177:11: warning: Out of bound access to memory preceding the field 'dc_count_ptrs' [alpha.security.ArrayBoundV2]
+  177 |       if (entropy->dc_count_ptrs[dctbl] == NULL)
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jchuff.c:182:11: warning: Out of bound access to memory after the end of the field 'ac_count_ptrs' [alpha.security.ArrayBoundV2]
+  182 |       if (entropy->ac_count_ptrs[actbl] == NULL)
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jchuff.c:182:11: warning: Out of bound access to memory preceding the field 'ac_count_ptrs' [alpha.security.ArrayBoundV2]
+  182 |       if (entropy->ac_count_ptrs[actbl] == NULL)
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jchuff.c:251:14: warning: Array access (via field 'bits') results in a null pointer dereference [core.NullDereference]
+  251 |     i = (int)htbl->bits[l];
+      |              ^~~~~~~~~~~~~
+5 warnings generated.
+[ 17%] Building C object CMakeFiles/turbojpeg-static.dir/jcicc.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jcicc.c:100:32: warning: Dereference of null pointer (loaded from variable 'icc_data_ptr') [core.NullDereference]
+  100 |       jpeg_write_m_byte(cinfo, *icc_data_ptr);
+      |                                ^~~~~~~~~~~~~
+1 warning generated.
+[ 18%] Building C object CMakeFiles/turbojpeg-static.dir/jcinit.c.o
+[ 18%] Building C object CMakeFiles/turbojpeg-static.dir/jcmainct.c.o
+[ 19%] Building C object CMakeFiles/turbojpeg-static.dir/jcmarker.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jcmarker.c:205:8: warning: Access to field 'sent_table' results in a dereference of a null pointer (loaded from variable 'htbl') [core.NullDereference]
+  205 |   if (!htbl->sent_table) {
+      |        ^~~~~~~~~~~~~~~~
+1 warning generated.
+[ 20%] Building C object CMakeFiles/jpeg-static.dir/jcmaster.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jcmarker.c:205:8: warning: Access to field 'sent_table' results in a dereference of a null pointer (loaded from variable 'htbl') [core.NullDereference]
+  205 |   if (!htbl->sent_table) {
+      |        ^~~~~~~~~~~~~~~~
+1 warning generated.
+[ 21%] Building C object CMakeFiles/turbojpeg-static.dir/jcmaster.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jcmaster.c:260:28: warning: Out of bound access to memory preceding 'last_bitpos' [alpha.security.ArrayBoundV2]
+  260 |         last_bitpos_ptr = &last_bitpos[scanptr->component_index[ci]][0];
+      |                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jcmaster.c:264:38: warning: The left operand of '<' is a garbage value [core.UndefinedBinaryOperatorResult]
+  264 |           if (last_bitpos_ptr[coefi] < 0) {
+      |               ~~~~~~~~~~~~~~~~~~~~~~ ^
+/tmp/static_work/libjpeg-turbo-v1590/jcmaster.c:284:13: warning: Out of bound access to memory preceding 'component_sent' [alpha.security.ArrayBoundV2]
+  284 |         if (component_sent[thisi])
+      |             ^~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jcmaster.c:300:30: warning: The left operand of '<' is a garbage value [core.UndefinedBinaryOperatorResult]
+  300 |       if (last_bitpos[ci][0] < 0)
+      |           ~~~~~~~~~~~~~~~~~~ ^
+/tmp/static_work/libjpeg-turbo-v1590/jcmaster.c:306:11: warning: Branch condition evaluates to a garbage value [core.uninitialized.Branch]
+  306 |       if (!component_sent[ci])
+      |           ^~~~~~~~~~~~~~~~~~~
+5 warnings generated.
+[ 22%] Building C object CMakeFiles/jpeg-static.dir/jcomapi.c.o
+[ 22%] Building C object CMakeFiles/jpeg-static.dir/jcparam.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jcparam.c:525:5: warning: Value stored to 'scanptr' is never read [deadcode.DeadStores]
+  525 |     scanptr = fill_a_scan(scanptr, 0, 1, 63, 1, 0);
+      |     ^         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jcparam.c:536:5: warning: Value stored to 'scanptr' is never read [deadcode.DeadStores]
+  536 |     scanptr = fill_scans(scanptr, ncomps, 1, 63, 1, 0);
+      |     ^         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2 warnings generated.
+[ 23%] Building C object CMakeFiles/jpeg-static.dir/jcphuff.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jcmaster.c:260:28: warning: Out of bound access to memory preceding 'last_bitpos' [alpha.security.ArrayBoundV2]
+  260 |         last_bitpos_ptr = &last_bitpos[scanptr->component_index[ci]][0];
+      |                            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jcmaster.c:264:38: warning: The left operand of '<' is a garbage value [core.UndefinedBinaryOperatorResult]
+  264 |           if (last_bitpos_ptr[coefi] < 0) {
+      |               ~~~~~~~~~~~~~~~~~~~~~~ ^
+/tmp/static_work/libjpeg-turbo-v1590/jcmaster.c:284:13: warning: Out of bound access to memory preceding 'component_sent' [alpha.security.ArrayBoundV2]
+  284 |         if (component_sent[thisi])
+      |             ^~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jcmaster.c:300:30: warning: The left operand of '<' is a garbage value [core.UndefinedBinaryOperatorResult]
+  300 |       if (last_bitpos[ci][0] < 0)
+      |           ~~~~~~~~~~~~~~~~~~ ^
+/tmp/static_work/libjpeg-turbo-v1590/jcmaster.c:306:11: warning: Branch condition evaluates to a garbage value [core.uninitialized.Branch]
+  306 |       if (!component_sent[ci])
+      |           ^~~~~~~~~~~~~~~~~~~
+5 warnings generated.
+[ 23%] Building C object CMakeFiles/turbojpeg-static.dir/jcomapi.c.o
+[ 24%] Building C object CMakeFiles/turbojpeg-static.dir/jcparam.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jcparam.c:525:5: warning: Value stored to 'scanptr' is never read [deadcode.DeadStores]
+  525 |     scanptr = fill_a_scan(scanptr, 0, 1, 63, 1, 0);
+      |     ^         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jcparam.c:536:5: warning: Value stored to 'scanptr' is never read [deadcode.DeadStores]
+  536 |     scanptr = fill_scans(scanptr, ncomps, 1, 63, 1, 0);
+      |     ^         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2 warnings generated.
+[ 25%] Building C object CMakeFiles/turbojpeg-static.dir/jcphuff.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jcphuff.c:265:11: warning: Out of bound access to memory after the end of the field 'count_ptrs' [alpha.security.ArrayBoundV2]
+  265 |       if (entropy->count_ptrs[tbl] == NULL)
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jcphuff.c:265:11: warning: Out of bound access to memory preceding the field 'count_ptrs' [alpha.security.ArrayBoundV2]
+  265 |       if (entropy->count_ptrs[tbl] == NULL)
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~
+2 warnings generated.
+[ 26%] Building C object CMakeFiles/jpeg-static.dir/jcprepct.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jcphuff.c:265:11: warning: Out of bound access to memory after the end of the field 'count_ptrs' [alpha.security.ArrayBoundV2]
+  265 |       if (entropy->count_ptrs[tbl] == NULL)
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jcphuff.c:265:11: warning: Out of bound access to memory preceding the field 'count_ptrs' [alpha.security.ArrayBoundV2]
+  265 |       if (entropy->count_ptrs[tbl] == NULL)
+      |           ^~~~~~~~~~~~~~~~~~~~~~~~
+2 warnings generated.
+[ 26%] Building C object CMakeFiles/turbojpeg-static.dir/jcprepct.c.o
+[ 26%] Building C object CMakeFiles/jpeg-static.dir/jcsample.c.o
+[ 27%] Building C object CMakeFiles/jpeg-static.dir/jctrans.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jctrans.c:328:26: warning: Array access results in an undefined pointer dereference [core.NullDereference]
+  328 |             buffer_ptr = buffer[ci][yindex + yoffset] + start_col;
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jctrans.c:343:38: warning: Out of bound access to memory preceding 'MCU_buffer' [alpha.security.ArrayBoundV2]
+  343 |             MCU_buffer[blkn][0][0] = MCU_buffer[blkn - 1][0][0];
+      |                                      ^~~~~~~~~~~~~~~~~~~~
+2 warnings generated.
+[ 28%] Building C object CMakeFiles/jpeg-static.dir/jdapimin.c.o
+[ 29%] Building C object CMakeFiles/turbojpeg-static.dir/jcsample.c.o
+[ 29%] Building C object CMakeFiles/jpeg-static.dir/jdapistd.c.o
+[ 30%] Building C object CMakeFiles/turbojpeg-static.dir/jctrans.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jctrans.c:328:26: warning: Array access results in an undefined pointer dereference [core.NullDereference]
+  328 |             buffer_ptr = buffer[ci][yindex + yoffset] + start_col;
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jctrans.c:343:38: warning: Out of bound access to memory preceding 'MCU_buffer' [alpha.security.ArrayBoundV2]
+  343 |             MCU_buffer[blkn][0][0] = MCU_buffer[blkn - 1][0][0];
+      |                                      ^~~~~~~~~~~~~~~~~~~~
+2 warnings generated.
+[ 30%] Building C object CMakeFiles/turbojpeg-static.dir/jdapimin.c.o
+[ 31%] Building C object CMakeFiles/turbojpeg-static.dir/jdapistd.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jdapistd.c:168:7: warning: Dereference of null pointer (loaded from variable 'width') [core.NullDereference]
+  168 |   if (*width == 0 || *xoffset + *width > cinfo->output_width)
+      |       ^~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jdapistd.c:168:22: warning: Dereference of null pointer (loaded from variable 'xoffset') [core.NullDereference]
+  168 |   if (*width == 0 || *xoffset + *width > cinfo->output_width)
+      |                      ^~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jdapistd.c:199:19: warning: Dereference of null pointer (loaded from variable 'xoffset') [core.NullDereference]
+  199 |   input_xoffset = *xoffset;
+      |                   ^~~~~~~~
+3 warnings generated.
+[ 32%] Building C object CMakeFiles/jpeg-static.dir/jdatadst.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jdatadst.c:144:3: warning: Null pointer passed to 1st parameter expecting 'nonnull' [core.NonNullParamChecker]
+  144 |   MEMCOPY(nextbuffer, dest->buffer, dest->bufsize);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jinclude.h:75:3: note: expanded from macro 'MEMCOPY'
+   75 |   memcpy((void *)(dest), (const void *)(src), (size_t)(size))
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jdatadst.c:282:7: warning: Dereference of null pointer (loaded from variable 'outbuffer') [core.NullDereference]
+  282 |   if (*outbuffer == NULL || *outsize == 0) {
+      |       ^~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jdatadst.c:282:29: warning: Dereference of null pointer (loaded from variable 'outsize') [core.NullDereference]
+  282 |   if (*outbuffer == NULL || *outsize == 0) {
+      |                             ^~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jdatadst.c:287:14: warning: Dereference of null pointer (loaded from variable 'outsize') [core.NullDereference]
+  287 |     *outsize = OUTPUT_BUF_SIZE;
+      |      ~~~~~~~ ^
+4 warnings generated.
+[ 33%] Building C object CMakeFiles/jpeg-static.dir/jdatasrc.c.o
+[ 33%] Building C object CMakeFiles/jpeg-static.dir/jdcoefct.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jdapistd.c:168:7: warning: Dereference of null pointer (loaded from variable 'width') [core.NullDereference]
+  168 |   if (*width == 0 || *xoffset + *width > cinfo->output_width)
+      |       ^~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jdapistd.c:168:22: warning: Dereference of null pointer (loaded from variable 'xoffset') [core.NullDereference]
+  168 |   if (*width == 0 || *xoffset + *width > cinfo->output_width)
+      |                      ^~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jdapistd.c:199:19: warning: Dereference of null pointer (loaded from variable 'xoffset') [core.NullDereference]
+  199 |   input_xoffset = *xoffset;
+      |                   ^~~~~~~~
+3 warnings generated.
+[ 34%] Building C object CMakeFiles/turbojpeg-static.dir/jdatadst.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jdatadst.c:144:3: warning: Null pointer passed to 1st parameter expecting 'nonnull' [core.NonNullParamChecker]
+  144 |   MEMCOPY(nextbuffer, dest->buffer, dest->bufsize);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jinclude.h:75:3: note: expanded from macro 'MEMCOPY'
+   75 |   memcpy((void *)(dest), (const void *)(src), (size_t)(size))
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jdatadst.c:282:7: warning: Dereference of null pointer (loaded from variable 'outbuffer') [core.NullDereference]
+  282 |   if (*outbuffer == NULL || *outsize == 0) {
+      |       ^~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jdatadst.c:282:29: warning: Dereference of null pointer (loaded from variable 'outsize') [core.NullDereference]
+  282 |   if (*outbuffer == NULL || *outsize == 0) {
+      |                             ^~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jdatadst.c:287:14: warning: Dereference of null pointer (loaded from variable 'outsize') [core.NullDereference]
+  287 |     *outsize = OUTPUT_BUF_SIZE;
+      |      ~~~~~~~ ^
+4 warnings generated.
+[ 34%] Building C object CMakeFiles/turbojpeg-static.dir/jdatasrc.c.o
+[ 35%] Building C object CMakeFiles/turbojpeg-static.dir/jdcoefct.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jdcoefct.c:224:24: warning: Array access results in an undefined pointer dereference [core.NullDereference]
+  224 |           buffer_ptr = buffer[ci][yindex + yoffset] + start_col;
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+[ 36%] Building C object CMakeFiles/jpeg-static.dir/jdcolor.c.o
+[ 37%] Building C object CMakeFiles/jpeg-static.dir/jddctmgr.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jdcoefct.c:224:24: warning: Array access results in an undefined pointer dereference [core.NullDereference]
+  224 |           buffer_ptr = buffer[ci][yindex + yoffset] + start_col;
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+[ 38%] Building C object CMakeFiles/turbojpeg-static.dir/jdcolor.c.o
+[ 38%] Building C object CMakeFiles/jpeg-static.dir/jdhuff.c.o
+[ 38%] Building C object CMakeFiles/turbojpeg-static.dir/jddctmgr.c.o
+[ 39%] Building C object CMakeFiles/turbojpeg-static.dir/jdhuff.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jdhuff.c:174:12: warning: Out of bound access to memory after the end of the field 'dc_huff_tbl_ptrs' [alpha.security.ArrayBoundV2]
+  174 |     isDC ? cinfo->dc_huff_tbl_ptrs[tblno] : cinfo->ac_huff_tbl_ptrs[tblno];
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jdhuff.c:174:12: warning: Out of bound access to memory preceding the field 'dc_huff_tbl_ptrs' [alpha.security.ArrayBoundV2]
+  174 |     isDC ? cinfo->dc_huff_tbl_ptrs[tblno] : cinfo->ac_huff_tbl_ptrs[tblno];
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jdhuff.c:190:14: warning: Array access (via field 'bits') results in a null pointer dereference [core.NullDereference]
+  190 |     i = (int)htbl->bits[l];
+      |              ^~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jdhuff.c:459:10: warning: Left shift overflows the capacity of 'int' [core.BitwiseShift]
+  459 |   code = GET_BITS(l);
+      |          ^~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jdhuff.h:160:56: note: expanded from macro 'GET_BITS'
+  160 |   (((int)(get_buffer >> (bits_left -= (nbits)))) & ((1 << (nbits)) - 1))
+      |                                                      ~~^~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jdhuff.c:582:11: warning: Left shift overflows the capacity of 'int' [core.BitwiseShift]
+  582 |       r = GET_BITS(s);
+      |           ^~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jdhuff.h:160:56: note: expanded from macro 'GET_BITS'
+  160 |   (((int)(get_buffer >> (bits_left -= (nbits)))) & ((1 << (nbits)) - 1))
+      |                                                      ~~^~~~~~~~~~
+5 warnings generated.
+[ 40%] Building C object CMakeFiles/jpeg-static.dir/jdicc.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jdicc.c:92:17: warning: Dereference of null pointer (loaded from variable 'icc_data_ptr') [core.NullDereference]
+   92 |   *icc_data_ptr = NULL;         /* avoid confusion if FALSE return */
+      |    ~~~~~~~~~~~~ ^
+/tmp/static_work/libjpeg-turbo-v1590/jdicc.c:93:17: warning: Dereference of null pointer (loaded from variable 'icc_data_len') [core.NullDereference]
+   93 |   *icc_data_len = 0;
+      |    ~~~~~~~~~~~~ ^
+2 warnings generated.
+[ 41%] Building C object CMakeFiles/jpeg-static.dir/jdinput.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jdinput.c:267:19: warning: Out of bound access to memory after the end of the field 'quant_tbl_ptrs' [alpha.security.ArrayBoundV2]
+  267 |     MEMCOPY(qtbl, cinfo->quant_tbl_ptrs[qtblno], sizeof(JQUANT_TBL));
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jinclude.h:75:41: note: expanded from macro 'MEMCOPY'
+   75 |   memcpy((void *)(dest), (const void *)(src), (size_t)(size))
+      |                                         ^~~
+/tmp/static_work/libjpeg-turbo-v1590/jdinput.c:267:19: warning: Out of bound access to memory preceding the field 'quant_tbl_ptrs' [alpha.security.ArrayBoundV2]
+  267 |     MEMCOPY(qtbl, cinfo->quant_tbl_ptrs[qtblno], sizeof(JQUANT_TBL));
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jinclude.h:75:41: note: expanded from macro 'MEMCOPY'
+   75 |   memcpy((void *)(dest), (const void *)(src), (size_t)(size))
+      |                                         ^~~
+2 warnings generated.
+[ 41%] Building C object CMakeFiles/jpeg-static.dir/jdmainct.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jdhuff.c:174:12: warning: Out of bound access to memory after the end of the field 'dc_huff_tbl_ptrs' [alpha.security.ArrayBoundV2]
+  174 |     isDC ? cinfo->dc_huff_tbl_ptrs[tblno] : cinfo->ac_huff_tbl_ptrs[tblno];
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jdhuff.c:174:12: warning: Out of bound access to memory preceding the field 'dc_huff_tbl_ptrs' [alpha.security.ArrayBoundV2]
+  174 |     isDC ? cinfo->dc_huff_tbl_ptrs[tblno] : cinfo->ac_huff_tbl_ptrs[tblno];
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jdhuff.c:190:14: warning: Array access (via field 'bits') results in a null pointer dereference [core.NullDereference]
+  190 |     i = (int)htbl->bits[l];
+      |              ^~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jdhuff.c:459:10: warning: Left shift overflows the capacity of 'int' [core.BitwiseShift]
+  459 |   code = GET_BITS(l);
+      |          ^~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jdhuff.h:160:56: note: expanded from macro 'GET_BITS'
+  160 |   (((int)(get_buffer >> (bits_left -= (nbits)))) & ((1 << (nbits)) - 1))
+      |                                                      ~~^~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jdhuff.c:582:11: warning: Left shift overflows the capacity of 'int' [core.BitwiseShift]
+  582 |       r = GET_BITS(s);
+      |           ^~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jdhuff.h:160:56: note: expanded from macro 'GET_BITS'
+  160 |   (((int)(get_buffer >> (bits_left -= (nbits)))) & ((1 << (nbits)) - 1))
+      |                                                      ~~^~~~~~~~~~
+5 warnings generated.
+[ 42%] Building C object CMakeFiles/turbojpeg-static.dir/jdicc.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jdicc.c:92:17: warning: Dereference of null pointer (loaded from variable 'icc_data_ptr') [core.NullDereference]
+   92 |   *icc_data_ptr = NULL;         /* avoid confusion if FALSE return */
+      |    ~~~~~~~~~~~~ ^
+/tmp/static_work/libjpeg-turbo-v1590/jdicc.c:93:17: warning: Dereference of null pointer (loaded from variable 'icc_data_len') [core.NullDereference]
+   93 |   *icc_data_len = 0;
+      |    ~~~~~~~~~~~~ ^
+2 warnings generated.
+[ 42%] Building C object CMakeFiles/turbojpeg-static.dir/jdinput.c.o
+[ 43%] Building C object CMakeFiles/jpeg-static.dir/jdmarker.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jdinput.c:267:19: warning: Out of bound access to memory after the end of the field 'quant_tbl_ptrs' [alpha.security.ArrayBoundV2]
+  267 |     MEMCOPY(qtbl, cinfo->quant_tbl_ptrs[qtblno], sizeof(JQUANT_TBL));
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jinclude.h:75:41: note: expanded from macro 'MEMCOPY'
+   75 |   memcpy((void *)(dest), (const void *)(src), (size_t)(size))
+      |                                         ^~~
+/tmp/static_work/libjpeg-turbo-v1590/jdinput.c:267:19: warning: Out of bound access to memory preceding the field 'quant_tbl_ptrs' [alpha.security.ArrayBoundV2]
+  267 |     MEMCOPY(qtbl, cinfo->quant_tbl_ptrs[qtblno], sizeof(JQUANT_TBL));
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jinclude.h:75:41: note: expanded from macro 'MEMCOPY'
+   75 |   memcpy((void *)(dest), (const void *)(src), (size_t)(size))
+      |                                         ^~~
+2 warnings generated.
+[ 44%] Building C object CMakeFiles/turbojpeg-static.dir/jdmainct.c.o
+[ 45%] Building C object CMakeFiles/turbojpeg-static.dir/jdmarker.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jdmarker.c:409:7: warning: Out of bound access to memory after the end of the field 'arith_ac_K' [alpha.security.ArrayBoundV2]
+  409 |       cinfo->arith_ac_K[index - NUM_ARITH_TBLS] = (UINT8)val;
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jdmarker.c:529:9: warning: Out of bound access to memory after the end of the field 'quant_tbl_ptrs' [alpha.security.ArrayBoundV2]
+  529 |     if (cinfo->quant_tbl_ptrs[n] == NULL)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~
+2 warnings generated.
+[ 46%] Building C object CMakeFiles/jpeg-static.dir/jdmaster.c.o
+[ 46%] Building C object CMakeFiles/jpeg-static.dir/jdmerge.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jdmarker.c:409:7: warning: Out of bound access to memory after the end of the field 'arith_ac_K' [alpha.security.ArrayBoundV2]
+  409 |       cinfo->arith_ac_K[index - NUM_ARITH_TBLS] = (UINT8)val;
+      |       ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jdmarker.c:529:9: warning: Out of bound access to memory after the end of the field 'quant_tbl_ptrs' [alpha.security.ArrayBoundV2]
+  529 |     if (cinfo->quant_tbl_ptrs[n] == NULL)
+      |         ^~~~~~~~~~~~~~~~~~~~~~~~
+2 warnings generated.
+[ 46%] Building C object CMakeFiles/turbojpeg-static.dir/jdmaster.c.o
+[ 47%] Building C object CMakeFiles/jpeg-static.dir/jdphuff.c.o
+[ 48%] Building C object CMakeFiles/turbojpeg-static.dir/jdmerge.c.o
+[ 49%] Building C object CMakeFiles/turbojpeg-static.dir/jdphuff.c.o
+[ 50%] Building C object CMakeFiles/jpeg-static.dir/jdpostct.c.o
+[ 50%] Building C object CMakeFiles/jpeg-static.dir/jdsample.c.o
+[ 50%] Building C object CMakeFiles/turbojpeg-static.dir/jdpostct.c.o
+[ 51%] Building C object CMakeFiles/turbojpeg-static.dir/jdsample.c.o
+[ 52%] Building C object CMakeFiles/jpeg-static.dir/jdtrans.c.o
+[ 53%] Building C object CMakeFiles/jpeg-static.dir/jerror.c.o
+[ 53%] Building C object CMakeFiles/jpeg-static.dir/jfdctflt.c.o
+[ 54%] Building C object CMakeFiles/jpeg-static.dir/jfdctfst.c.o
+[ 55%] Building C object CMakeFiles/jpeg-static.dir/jfdctint.c.o
+[ 55%] Building C object CMakeFiles/jpeg-static.dir/jidctflt.c.o
+[ 56%] Building C object CMakeFiles/turbojpeg-static.dir/jdtrans.c.o
+[ 56%] Building C object CMakeFiles/turbojpeg-static.dir/jerror.c.o
+[ 57%] Building C object CMakeFiles/jpeg-static.dir/jidctfst.c.o
+[ 58%] Building C object CMakeFiles/turbojpeg-static.dir/jfdctflt.c.o
+[ 59%] Building C object CMakeFiles/turbojpeg-static.dir/jfdctfst.c.o
+[ 59%] Building C object CMakeFiles/turbojpeg-static.dir/jfdctint.c.o
+[ 60%] Building C object CMakeFiles/turbojpeg-static.dir/jidctflt.c.o
+[ 61%] Building C object CMakeFiles/jpeg-static.dir/jidctint.c.o
+[ 62%] Building C object CMakeFiles/turbojpeg-static.dir/jidctfst.c.o
+[ 62%] Building C object CMakeFiles/turbojpeg-static.dir/jidctint.c.o
+[ 62%] Building C object CMakeFiles/jpeg-static.dir/jidctred.c.o
+[ 63%] Building C object CMakeFiles/jpeg-static.dir/jquant1.c.o
+[ 64%] Building C object CMakeFiles/turbojpeg-static.dir/jidctred.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jquant1.c:258:51: warning: Division by zero [core.DivideZero]
+  258 |   return (int)(((JLONG)j * MAXJSAMPLE + maxj / 2) / maxj);
+      |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+1 warning generated.
+[ 65%] Building C object CMakeFiles/jpeg-static.dir/jquant2.c.o
+[ 66%] Building C object CMakeFiles/turbojpeg-static.dir/jquant1.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jquant1.c:258:51: warning: Division by zero [core.DivideZero]
+  258 |   return (int)(((JLONG)j * MAXJSAMPLE + maxj / 2) / maxj);
+      |                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~
+1 warning generated.
+[ 66%] Building C object CMakeFiles/turbojpeg-static.dir/jquant2.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jquant2.c:511:67: warning: Division by zero [core.DivideZero]
+  511 |   cinfo->colormap[0][icolor] = (JSAMPLE)((c0total + (total >> 1)) / total);
+      |                                          ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+1 warning generated.
+[ 66%] Building C object CMakeFiles/jpeg-static.dir/jutils.c.o
+[ 67%] Building C object CMakeFiles/jpeg-static.dir/jmemmgr.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jquant2.c:511:67: warning: Division by zero [core.DivideZero]
+  511 |   cinfo->colormap[0][icolor] = (JSAMPLE)((c0total + (total >> 1)) / total);
+      |                                          ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+1 warning generated.
+[ 68%] Building C object CMakeFiles/turbojpeg-static.dir/jutils.c.o
+[ 69%] Building C object CMakeFiles/turbojpeg-static.dir/jmemmgr.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jmemmgr.c:400:17: warning: Access to field 'next' results in a dereference of a null pointer (loaded from variable 'hdr_ptr') [core.NullDereference]
+  400 |   hdr_ptr->next = mem->large_list[pool_id];
+      |   ~~~~~~~       ^
+/tmp/static_work/libjpeg-turbo-v1590/jmemmgr.c:774:53: warning: Array access (via field 'mem_buffer') results in a null pointer dereference [core.NullDereference]
+  774 |                                             (void *)ptr->mem_buffer[i],
+      |                                                     ^~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jmemmgr.c:807:53: warning: Array access (via field 'mem_buffer') results in a null pointer dereference [core.NullDereference]
+  807 |                                             (void *)ptr->mem_buffer[i],
+      |                                                     ^~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jmemmgr.c:886:27: warning: Array access (via field 'mem_buffer') results in a null pointer dereference [core.NullDereference]
+  886 |         jzero_far((void *)ptr->mem_buffer[undef_row], bytesperrow);
+      |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jmemmgr.c:970:27: warning: Array access (via field 'mem_buffer') results in a null pointer dereference [core.NullDereference]
+  970 |         jzero_far((void *)ptr->mem_buffer[undef_row], bytesperrow);
+      |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jmemmgr.c:1127:24: warning: Dereference of null pointer [core.NullDereference]
+ 1127 |   mem->pub.alloc_small = alloc_small;
+      |   ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
+6 warnings generated.
+[ 70%] Building C object CMakeFiles/jpeg-static.dir/jmemnobs.c.o
+[ 70%] Building C object CMakeFiles/jpeg-static.dir/jaricom.c.o
+[ 71%] Building C object CMakeFiles/jpeg-static.dir/jcarith.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jmemmgr.c:400:17: warning: Access to field 'next' results in a dereference of a null pointer (loaded from variable 'hdr_ptr') [core.NullDereference]
+  400 |   hdr_ptr->next = mem->large_list[pool_id];
+      |   ~~~~~~~       ^
+/tmp/static_work/libjpeg-turbo-v1590/jmemmgr.c:774:53: warning: Array access (via field 'mem_buffer') results in a null pointer dereference [core.NullDereference]
+  774 |                                             (void *)ptr->mem_buffer[i],
+      |                                                     ^~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jmemmgr.c:807:53: warning: Array access (via field 'mem_buffer') results in a null pointer dereference [core.NullDereference]
+  807 |                                             (void *)ptr->mem_buffer[i],
+      |                                                     ^~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jmemmgr.c:886:27: warning: Array access (via field 'mem_buffer') results in a null pointer dereference [core.NullDereference]
+  886 |         jzero_far((void *)ptr->mem_buffer[undef_row], bytesperrow);
+      |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jmemmgr.c:970:27: warning: Array access (via field 'mem_buffer') results in a null pointer dereference [core.NullDereference]
+  970 |         jzero_far((void *)ptr->mem_buffer[undef_row], bytesperrow);
+      |                           ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jmemmgr.c:1127:24: warning: Dereference of null pointer [core.NullDereference]
+ 1127 |   mem->pub.alloc_small = alloc_small;
+      |   ~~~~~~~~~~~~~~~~~~~~~^~~~~~~~~~~~~
+6 warnings generated.
+[ 71%] Building C object CMakeFiles/turbojpeg-static.dir/jmemnobs.c.o
+[ 72%] Building C object CMakeFiles/turbojpeg-static.dir/jaricom.c.o
+[ 73%] Building C object CMakeFiles/turbojpeg-static.dir/jcarith.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jcarith.c:488:11: warning: Although the value stored to 'v' is used in the enclosing expression, the value is never actually read from 'v' [deadcode.DeadStores]
+  488 |       if (v >>= cinfo->Al) break;
+      |           ^     ~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jcarith.c:491:11: warning: Although the value stored to 'v' is used in the enclosing expression, the value is never actually read from 'v' [deadcode.DeadStores]
+  491 |       if (v >>= cinfo->Al) break;
+      |           ^     ~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jcarith.c:499:25: warning: Out of bound access to memory preceding 'jpeg_natural_order' [alpha.security.ArrayBoundV2]
+  499 |       if ((v = (*block)[jpeg_natural_order[k]]) >= 0) {
+      |                         ^~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jcarith.c:622:11: warning: Although the value stored to 'v' is used in the enclosing expression, the value is never actually read from 'v' [deadcode.DeadStores]
+  622 |       if (v >>= cinfo->Al) break;
+      |           ^     ~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jcarith.c:625:11: warning: Although the value stored to 'v' is used in the enclosing expression, the value is never actually read from 'v' [deadcode.DeadStores]
+  625 |       if (v >>= cinfo->Al) break;
+      |           ^     ~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jcarith.c:631:11: warning: Although the value stored to 'v' is used in the enclosing expression, the value is never actually read from 'v' [deadcode.DeadStores]
+  631 |       if (v >>= cinfo->Ah) break;
+      |           ^     ~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jcarith.c:634:11: warning: Although the value stored to 'v' is used in the enclosing expression, the value is never actually read from 'v' [deadcode.DeadStores]
+  634 |       if (v >>= cinfo->Ah) break;
+      |           ^     ~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jcarith.c:643:25: warning: Out of bound access to memory preceding 'jpeg_natural_order' [alpha.security.ArrayBoundV2]
+  643 |       if ((v = (*block)[jpeg_natural_order[k]]) >= 0) {
+      |                         ^~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jcarith.c:864:11: warning: Out of bound access to memory after the end of the field 'dc_stats' [alpha.security.ArrayBoundV2]
+  864 |       if (entropy->dc_stats[tbl] == NULL)
+      |           ^~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jcarith.c:864:11: warning: Out of bound access to memory preceding the field 'dc_stats' [alpha.security.ArrayBoundV2]
+  864 |       if (entropy->dc_stats[tbl] == NULL)
+      |           ^~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jcarith.c:877:11: warning: Out of bound access to memory after the end of the field 'ac_stats' [alpha.security.ArrayBoundV2]
+  877 |       if (entropy->ac_stats[tbl] == NULL)
+      |           ^~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jcarith.c:877:11: warning: Out of bound access to memory preceding the field 'ac_stats' [alpha.security.ArrayBoundV2]
+  877 |       if (entropy->ac_stats[tbl] == NULL)
+      |           ^~~~~~~~~~~~~~~~~~~~~~
+12 warnings generated.
+[ 74%] Building C object CMakeFiles/jpeg-static.dir/jdarith.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jcarith.c:488:11: warning: Although the value stored to 'v' is used in the enclosing expression, the value is never actually read from 'v' [deadcode.DeadStores]
+  488 |       if (v >>= cinfo->Al) break;
+      |           ^     ~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jcarith.c:491:11: warning: Although the value stored to 'v' is used in the enclosing expression, the value is never actually read from 'v' [deadcode.DeadStores]
+  491 |       if (v >>= cinfo->Al) break;
+      |           ^     ~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jcarith.c:499:25: warning: Out of bound access to memory preceding 'jpeg_natural_order' [alpha.security.ArrayBoundV2]
+  499 |       if ((v = (*block)[jpeg_natural_order[k]]) >= 0) {
+      |                         ^~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jcarith.c:622:11: warning: Although the value stored to 'v' is used in the enclosing expression, the value is never actually read from 'v' [deadcode.DeadStores]
+  622 |       if (v >>= cinfo->Al) break;
+      |           ^     ~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jcarith.c:625:11: warning: Although the value stored to 'v' is used in the enclosing expression, the value is never actually read from 'v' [deadcode.DeadStores]
+  625 |       if (v >>= cinfo->Al) break;
+      |           ^     ~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jcarith.c:631:11: warning: Although the value stored to 'v' is used in the enclosing expression, the value is never actually read from 'v' [deadcode.DeadStores]
+  631 |       if (v >>= cinfo->Ah) break;
+      |           ^     ~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jcarith.c:634:11: warning: Although the value stored to 'v' is used in the enclosing expression, the value is never actually read from 'v' [deadcode.DeadStores]
+  634 |       if (v >>= cinfo->Ah) break;
+      |           ^     ~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jcarith.c:643:25: warning: Out of bound access to memory preceding 'jpeg_natural_order' [alpha.security.ArrayBoundV2]
+  643 |       if ((v = (*block)[jpeg_natural_order[k]]) >= 0) {
+      |                         ^~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jcarith.c:864:11: warning: Out of bound access to memory after the end of the field 'dc_stats' [alpha.security.ArrayBoundV2]
+  864 |       if (entropy->dc_stats[tbl] == NULL)
+      |           ^~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jcarith.c:864:11: warning: Out of bound access to memory preceding the field 'dc_stats' [alpha.security.ArrayBoundV2]
+  864 |       if (entropy->dc_stats[tbl] == NULL)
+      |           ^~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jcarith.c:877:11: warning: Out of bound access to memory after the end of the field 'ac_stats' [alpha.security.ArrayBoundV2]
+  877 |       if (entropy->ac_stats[tbl] == NULL)
+      |           ^~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jcarith.c:877:11: warning: Out of bound access to memory preceding the field 'ac_stats' [alpha.security.ArrayBoundV2]
+  877 |       if (entropy->ac_stats[tbl] == NULL)
+      |           ^~~~~~~~~~~~~~~~~~~~~~
+12 warnings generated.
+[ 74%] Building C object CMakeFiles/turbojpeg-static.dir/jdarith.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jdarith.c:467:27: warning: Out of bound access to memory preceding 'jpeg_natural_order' [alpha.security.ArrayBoundV2]
+  467 |       thiscoef = *block + jpeg_natural_order[k];
+      |                           ^~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jdarith.c:704:11: warning: Out of bound access to memory after the end of the field 'dc_stats' [alpha.security.ArrayBoundV2]
+  704 |       if (entropy->dc_stats[tbl] == NULL)
+      |           ^~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jdarith.c:704:11: warning: Out of bound access to memory preceding the field 'dc_stats' [alpha.security.ArrayBoundV2]
+  704 |       if (entropy->dc_stats[tbl] == NULL)
+      |           ^~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jdarith.c:716:11: warning: Out of bound access to memory after the end of the field 'ac_stats' [alpha.security.ArrayBoundV2]
+  716 |       if (entropy->ac_stats[tbl] == NULL)
+      |           ^~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jdarith.c:716:11: warning: Out of bound access to memory preceding the field 'ac_stats' [alpha.security.ArrayBoundV2]
+  716 |       if (entropy->ac_stats[tbl] == NULL)
+      |           ^~~~~~~~~~~~~~~~~~~~~~
+5 warnings generated.
+[ 74%] Linking C static library libjpeg.a
+[ 74%] Built target jpeg-static
+[ 75%] Building C object CMakeFiles/turbojpeg-static.dir/turbojpeg.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jdarith.c:467:27: warning: Out of bound access to memory preceding 'jpeg_natural_order' [alpha.security.ArrayBoundV2]
+  467 |       thiscoef = *block + jpeg_natural_order[k];
+      |                           ^~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jdarith.c:704:11: warning: Out of bound access to memory after the end of the field 'dc_stats' [alpha.security.ArrayBoundV2]
+  704 |       if (entropy->dc_stats[tbl] == NULL)
+      |           ^~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jdarith.c:704:11: warning: Out of bound access to memory preceding the field 'dc_stats' [alpha.security.ArrayBoundV2]
+  704 |       if (entropy->dc_stats[tbl] == NULL)
+      |           ^~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jdarith.c:716:11: warning: Out of bound access to memory after the end of the field 'ac_stats' [alpha.security.ArrayBoundV2]
+  716 |       if (entropy->ac_stats[tbl] == NULL)
+      |           ^~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jdarith.c:716:11: warning: Out of bound access to memory preceding the field 'ac_stats' [alpha.security.ArrayBoundV2]
+  716 |       if (entropy->ac_stats[tbl] == NULL)
+      |           ^~~~~~~~~~~~~~~~~~~~~~
+5 warnings generated.
+[ 76%] Building C object CMakeFiles/turbojpeg-static.dir/transupp.c.o
+/tmp/static_work/libjpeg-turbo-v1590/turbojpeg.c:640:13: warning: Potential leak of memory pointed to by 'row_pointer' [unix.Malloc]
+  640 |     return -1;
+      |             ^
+/tmp/static_work/libjpeg-turbo-v1590/turbojpeg.c:680:13: warning: Assigned value is garbage or undefined [core.uninitialized.Assign]
+  680 |   *jpegSize = size;
+      |             ^ ~~~~
+/tmp/static_work/libjpeg-turbo-v1590/turbojpeg.c:1247:3: warning: Value stored to 'width' is never read [deadcode.DeadStores]
+ 1247 |   width = scaledw;  height = scaledh;
+      |   ^       ~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/turbojpeg.c:1247:21: warning: Value stored to 'height' is never read [deadcode.DeadStores]
+ 1247 |   width = scaledw;  height = scaledh;
+      |                     ^        ~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/turbojpeg.c:1592:3: warning: Value stored to 'width' is never read [deadcode.DeadStores]
+ 1592 |   width = scaledw;  height = scaledh;
+      |   ^       ~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/turbojpeg.c:1592:21: warning: Value stored to 'height' is never read [deadcode.DeadStores]
+ 1592 |   width = scaledw;  height = scaledh;
+      |                     ^        ~~~~~~~
+6 warnings generated.
+[ 76%] Building C object CMakeFiles/cjpeg-static.dir/cjpeg.c.o
+[ 76%] Building C object CMakeFiles/turbojpeg-static.dir/jdatadst-tj.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jdatadst-tj.c:102:3: warning: Null pointer passed to 1st parameter expecting 'nonnull' [core.NonNullParamChecker]
+  102 |   MEMCOPY(nextbuffer, dest->buffer, dest->bufsize);
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jinclude.h:75:3: note: expanded from macro 'MEMCOPY'
+   75 |   memcpy((void *)(dest), (const void *)(src), (size_t)(size))
+      |   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jdatadst-tj.c:180:23: warning: Dereference of null pointer (loaded from variable 'outbuffer') [core.NullDereference]
+  180 |   if (dest->buffer == *outbuffer && *outbuffer != NULL && alloc)
+      |                       ^~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jdatadst-tj.c:186:29: warning: Dereference of null pointer (loaded from variable 'outsize') [core.NullDereference]
+  186 |   if (*outbuffer == NULL || *outsize == 0) {
+      |                             ^~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jdatadst-tj.c:192:16: warning: Dereference of null pointer (loaded from variable 'outsize') [core.NullDereference]
+  192 |       *outsize = OUTPUT_BUF_SIZE;
+      |        ~~~~~~~ ^
+/tmp/static_work/libjpeg-turbo-v1590/jdatadst-tj.c:199:21: warning: Dereference of null pointer (loaded from variable 'outsize') [core.NullDereference]
+  199 |     dest->bufsize = *outsize;
+      |                     ^~~~~~~~
+5 warnings generated.
+[ 77%] Building C object CMakeFiles/turbojpeg-static.dir/jdatasrc-tj.c.o
+[ 78%] Building C object CMakeFiles/turbojpeg-static.dir/rdbmp.c.o
+/tmp/static_work/libjpeg-turbo-v1590/cjpeg.c:104:7: warning: File position of the stream might be 'indeterminate' after a failed operation. Can cause undefined behavior [unix.Stream]
+  104 |   if (ungetc(c, infile) == EOF)
+      |       ^~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/cjpeg.c:646:3: warning: Value stored to 'file_index' is never read [deadcode.DeadStores]
+  646 |   file_index = parse_switches(&cinfo, argc, argv, 0, TRUE);
+      |   ^            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2 warnings generated.
+[ 79%] Building C object CMakeFiles/cjpeg-static.dir/cdjpeg.c.o
+[ 79%] Building C object CMakeFiles/cjpeg-static.dir/rdgif.c.o
+[ 80%] Building C object CMakeFiles/cjpeg-static.dir/rdppm.c.o
+/tmp/static_work/libjpeg-turbo-v1590/rdbmp.c:457:8: warning: The 1st argument to 'fread' is a buffer with size 60 but should be a buffer with size equal to or greater than the value of the 2nd argument (which is 1) times the 3rd argument [unix.StdCLibraryFunctions]
+  457 |   if (!ReadOK(source->pub.input_file, bmpinfoheader + 4, headerSize - 4))
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/rdbmp.c:52:4: note: expanded from macro 'ReadOK'
+   52 |   (JFREAD(file, buffer, len) == ((size_t)(len)))
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jinclude.h:86:12: note: expanded from macro 'JFREAD'
+   86 |   ((size_t)fread((void *)(buf), (size_t)1, (size_t)(sizeofbuf), (file)))
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+[ 80%] Building C object CMakeFiles/turbojpeg-static.dir/rdppm.c.o
+/tmp/static_work/libjpeg-turbo-v1590/rdppm.c:728:73: warning: Division by zero [core.DivideZero]
+  728 |       source->rescale[val] = (JSAMPLE)((val * MAXJSAMPLE + half_maxval) /
+      |                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+  729 |                                         maxval);
+      |                                         ~~~~~~
+1 warning generated.
+[ 81%] Building C object CMakeFiles/cjpeg-static.dir/rdswitch.c.o
+/tmp/static_work/libjpeg-turbo-v1590/rdppm.c:728:73: warning: Division by zero [core.DivideZero]
+  728 |       source->rescale[val] = (JSAMPLE)((val * MAXJSAMPLE + half_maxval) /
+      |                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^
+  729 |                                         maxval);
+      |                                         ~~~~~~
+1 warning generated.
+[ 82%] Building C object CMakeFiles/turbojpeg-static.dir/wrbmp.c.o
+/tmp/static_work/libjpeg-turbo-v1590/rdswitch.c:31:8: warning: File position of the stream might be 'indeterminate' after a failed operation. Can cause undefined behavior [unix.Stream]
+   31 |   ch = getc(file);
+      |        ^~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/rdswitch.c:31:8: warning: Read function called when stream is in EOF state. Function has no effect [unix.Stream]
+   31 |   ch = getc(file);
+      |        ^~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/rdswitch.c:34:12: warning: File position of the stream might be 'indeterminate' after a failed operation. Can cause undefined behavior [unix.Stream]
+   34 |       ch = getc(file);
+      |            ^~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/rdswitch.c:34:12: warning: Read function called when stream is in EOF state. Function has no effect [unix.Stream]
+   34 |       ch = getc(file);
+      |            ^~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/rdswitch.c:155:9: warning: File position of the stream might be 'indeterminate' after a failed operation. Can cause undefined behavior [unix.Stream]
+  155 |     if (ungetc(ch, file) == EOF)
+      |         ^~~~~~~~~~~~~~~~
+5 warnings generated.
+[ 82%] Building C object CMakeFiles/cjpeg-static.dir/rdbmp.c.o
+[ 83%] Building C object CMakeFiles/turbojpeg-static.dir/wrppm.c.o
+[ 83%] Linking C static library libturbojpeg.a
+[ 83%] Built target turbojpeg-static
+[ 84%] Building C object CMakeFiles/cjpeg-static.dir/rdtarga.c.o
+/tmp/static_work/libjpeg-turbo-v1590/rdbmp.c:457:8: warning: The 1st argument to 'fread' is a buffer with size 60 but should be a buffer with size equal to or greater than the value of the 2nd argument (which is 1) times the 3rd argument [unix.StdCLibraryFunctions]
+  457 |   if (!ReadOK(source->pub.input_file, bmpinfoheader + 4, headerSize - 4))
+      |        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/rdbmp.c:52:4: note: expanded from macro 'ReadOK'
+   52 |   (JFREAD(file, buffer, len) == ((size_t)(len)))
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/jinclude.h:86:12: note: expanded from macro 'JFREAD'
+   86 |   ((size_t)fread((void *)(buf), (size_t)1, (size_t)(sizeofbuf), (file)))
+      |            ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+[ 84%] Building C object CMakeFiles/djpeg-static.dir/djpeg.c.o
+[ 85%] Linking C executable cjpeg-static
+[ 85%] Built target cjpeg-static
+[ 86%] Building C object CMakeFiles/djpeg-static.dir/cdjpeg.c.o
+[ 87%] Building C object CMakeFiles/jpegtran-static.dir/jpegtran.c.o
+/tmp/static_work/libjpeg-turbo-v1590/djpeg.c:638:3: warning: Value stored to 'file_index' is never read [deadcode.DeadStores]
+  638 |   file_index = parse_switches(&cinfo, argc, argv, 0, TRUE);
+      |   ^            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/djpeg.c:676:25: warning: Access to field 'output_file' results in a dereference of a null pointer (loaded from variable 'dest_mgr') [core.NullDereference]
+  676 |   dest_mgr->output_file = output_file;
+      |   ~~~~~~~~              ^
+2 warnings generated.
+[ 88%] Building C object CMakeFiles/djpeg-static.dir/rdcolmap.c.o
+/tmp/static_work/libjpeg-turbo-v1590/jpegtran.c:560:3: warning: Value stored to 'file_index' is never read [deadcode.DeadStores]
+  560 |   file_index = parse_switches(&dstinfo, argc, argv, 0, TRUE);
+      |   ^            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+[ 89%] Building C object CMakeFiles/jpegtran-static.dir/cdjpeg.c.o
+[ 89%] Building C object CMakeFiles/jpegtran-static.dir/rdswitch.c.o
+[ 89%] Building C object CMakeFiles/djpeg-static.dir/rdswitch.c.o
+/tmp/static_work/libjpeg-turbo-v1590/rdswitch.c:31:8: warning: File position of the stream might be 'indeterminate' after a failed operation. Can cause undefined behavior [unix.Stream]
+   31 |   ch = getc(file);
+      |        ^~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/rdswitch.c:31:8: warning: Read function called when stream is in EOF state. Function has no effect [unix.Stream]
+   31 |   ch = getc(file);
+      |        ^~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/rdswitch.c:34:12: warning: File position of the stream might be 'indeterminate' after a failed operation. Can cause undefined behavior [unix.Stream]
+   34 |       ch = getc(file);
+      |            ^~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/rdswitch.c:34:12: warning: Read function called when stream is in EOF state. Function has no effect [unix.Stream]
+   34 |       ch = getc(file);
+      |            ^~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/rdswitch.c:155:9: warning: File position of the stream might be 'indeterminate' after a failed operation. Can cause undefined behavior [unix.Stream]
+  155 |     if (ungetc(ch, file) == EOF)
+      |         ^~~~~~~~~~~~~~~~
+5 warnings generated.
+[ 90%] Building C object CMakeFiles/jpegtran-static.dir/transupp.c.o
+/tmp/static_work/libjpeg-turbo-v1590/rdswitch.c:31:8: warning: File position of the stream might be 'indeterminate' after a failed operation. Can cause undefined behavior [unix.Stream]
+   31 |   ch = getc(file);
+      |        ^~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/rdswitch.c:31:8: warning: Read function called when stream is in EOF state. Function has no effect [unix.Stream]
+   31 |   ch = getc(file);
+      |        ^~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/rdswitch.c:34:12: warning: File position of the stream might be 'indeterminate' after a failed operation. Can cause undefined behavior [unix.Stream]
+   34 |       ch = getc(file);
+      |            ^~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/rdswitch.c:34:12: warning: Read function called when stream is in EOF state. Function has no effect [unix.Stream]
+   34 |       ch = getc(file);
+      |            ^~~~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/rdswitch.c:155:9: warning: File position of the stream might be 'indeterminate' after a failed operation. Can cause undefined behavior [unix.Stream]
+  155 |     if (ungetc(ch, file) == EOF)
+      |         ^~~~~~~~~~~~~~~~
+5 warnings generated.
+[ 91%] Building C object CMakeFiles/djpeg-static.dir/wrgif.c.o
+[ 92%] Linking C executable jpegtran-static
+[ 92%] Built target jpegtran-static
+[ 93%] Building C object CMakeFiles/djpeg-static.dir/wrppm.c.o
+[ 93%] Building C object CMakeFiles/djpeg-static.dir/wrbmp.c.o
+[ 94%] Building C object CMakeFiles/djpeg-static.dir/wrtarga.c.o
+[ 95%] Building C object CMakeFiles/tjunittest-static.dir/tjunittest.c.o
+[ 96%] Linking C executable djpeg-static
+[ 96%] Built target djpeg-static
+[ 96%] Building C object CMakeFiles/tjunittest-static.dir/tjutil.c.o
+[ 97%] Building C object CMakeFiles/tjbench-static.dir/tjbench.c.o
+/tmp/static_work/libjpeg-turbo-v1590/tjbench.c: In function 'decomp':
+/tmp/static_work/libjpeg-turbo-v1590/tjbench.c:155:29: warning: '%d' directive output may be truncated writing between 1 and 10 bytes into a region of size 4 [-Wformat-truncation=]
+  155 |     snprintf(qualStr, 6, "_Q%d", jpegQual);
+      |                             ^~
+/tmp/static_work/libjpeg-turbo-v1590/tjbench.c:155:26: note: directive argument in the range [1, 2147483647]
+  155 |     snprintf(qualStr, 6, "_Q%d", jpegQual);
+      |                          ^~~~~~
+In file included from /usr/include/stdio.h:980,
+                 from /tmp/static_work/libjpeg-turbo-v1590/tjbench.c:29:
+/usr/include/x86_64-linux-gnu/bits/stdio2.h:54:10: note: '__builtin___snprintf_chk' output between 4 and 13 bytes into a destination of size 6
+   54 |   return __builtin___snprintf_chk (__s, __n, __USE_FORTIFY_LEVEL - 1,
+      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   55 |                                    __glibc_objsize (__s), __fmt,
+      |                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+   56 |                                    __va_arg_pack ());
+      |                                    ~~~~~~~~~~~~~~~~~
+[ 98%] Building C object CMakeFiles/tjunittest-static.dir/md5/md5.c.o
+/tmp/static_work/libjpeg-turbo-v1590/md5/md5.c:171:37: warning: Out of bound access to memory after the end of 'PADDING' [alpha.security.ArrayBoundV2]
+  171 |       MD5Transform(context->state, &input[i]);
+      |                                     ^~~~~~~~
+/tmp/static_work/libjpeg-turbo-v1590/md5/md5.c:178:56: warning: Out of bound access to memory after the end of 'PADDING' [alpha.security.ArrayBoundV2]
+  178 |   memcpy((void *)&context->buffer[idx], (const void *)&input[i], inputLen - i);
+      |                                                        ^~~~~~~~
+2 warnings generated.
+[ 99%] Building C object CMakeFiles/tjunittest-static.dir/md5/md5hl.c.o
+[ 99%] Linking C executable tjunittest-static
+[ 99%] Built target tjunittest-static
+[ 99%] Building C object CMakeFiles/tjbench-static.dir/tjutil.c.o
+[100%] Linking C executable tjbench-static
+[100%] Built target tjbench-static
+scan-build: Analysis run complete.
+scan-build: 78 bugs found.
+scan-build: Run 'scan-view /workspace/static/results/scan_build_v1590/2026-12-02-061253-849-1' to examine bug reports.

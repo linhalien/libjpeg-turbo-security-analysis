@@ -1,0 +1,11 @@
+[+] Calling tjLoadImage(pixelFormat=7) on tv2/results/phase6_afl/tjloadimage_v1590/default/crashes.2026-12-02-23:32:06/id:000002,sig:11,src:001221,time:14617083,execs:34724127,op:havoc,rep:9
+/workspace/targets/libjpeg-turbo-1.5.90/turbojpeg.c:2002:47: runtime error: signed integer overflow: 96 * 285212931 cannot be represented in type 'int'
+==66880==WARNING: invalid path to external symbolizer!
+==66880==WARNING: Failed to use and restart external symbolizer!
+    #0 0x64d4b2349725  (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_tjloadimage+0x2bd725) (BuildId: 6fa526418ba96748e11b7f612cf5c558f94c601a)
+    #1 0x64d4b2319ba9  (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_tjloadimage+0x28dba9) (BuildId: 6fa526418ba96748e11b7f612cf5c558f94c601a)
+    #2 0x71f129c2a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #3 0x71f129c2a28a  (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #4 0x64d4b2231404  (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_tjloadimage+0x1a5404) (BuildId: 6fa526418ba96748e11b7f612cf5c558f94c601a)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /workspace/targets/libjpeg-turbo-1.5.90/turbojpeg.c:2002:47 

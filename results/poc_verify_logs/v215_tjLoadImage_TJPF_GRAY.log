@@ -1,3 +1,0 @@
-[+] Calling tjLoadImage with TJPF_GRAY
-[+] Input: /workspace/seeds/poc_targeted/poc_cve_2021_46822.ppm
-[-] tjLoadImage returned NULL

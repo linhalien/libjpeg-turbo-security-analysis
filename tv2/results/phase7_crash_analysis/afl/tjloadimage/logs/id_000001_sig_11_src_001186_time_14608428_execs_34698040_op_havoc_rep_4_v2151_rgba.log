@@ -1,0 +1,2 @@
+[+] Calling tjLoadImage(pixelFormat=7) on tv2/results/phase6_afl/tjloadimage_v1590/default/crashes.2026-12-02-23:32:06/id:000001,sig:11,src:001186,time:14608428,execs:34698040,op:havoc,rep:4
+[-] tjLoadImage returned NULL: Premature end of input file

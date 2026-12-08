@@ -1,0 +1,580 @@
+scan-build: Using '/usr/bin/clang' for static analysis
+CMake Deprecation Warning at CMakeLists.txt:1 (cmake_minimum_required):
+  Compatibility with CMake < 3.5 will be removed from a future version of
+  CMake.
+
+  Update the VERSION argument <min> value or use a ...<max> suffix to tell
+  CMake that the project does not need compatibility with older versions.
+
+
+-- The C compiler identification is GNU 11.5.0
+-- Detecting C compiler ABI info
+-- Detecting C compiler ABI info - done
+-- Check for working C compiler: /usr/share/clang/scan-build-18/libexec/ccc-analyzer - skipped
+-- Detecting C compile features
+-- Detecting C compile features - done
+-- CMAKE_BUILD_TYPE = Release
+-- VERSION = 2.1.5.1, BUILD = 20261207
+-- 64-bit build (x86_64)
+-- CMAKE_INSTALL_PREFIX = /opt/libjpeg-turbo
+-- CMAKE_INSTALL_BINDIR = bin (/opt/libjpeg-turbo/bin)
+-- CMAKE_INSTALL_DATAROOTDIR =  (/opt/libjpeg-turbo)
+-- CMAKE_INSTALL_DOCDIR = doc (/opt/libjpeg-turbo/doc)
+-- CMAKE_INSTALL_INCLUDEDIR = include (/opt/libjpeg-turbo/include)
+-- CMAKE_INSTALL_LIBDIR = lib64 (/opt/libjpeg-turbo/lib64)
+-- CMAKE_INSTALL_MANDIR = man (/opt/libjpeg-turbo/man)
+-- Shared libraries disabled (ENABLE_SHARED = 0)
+-- Static libraries enabled (ENABLE_STATIC = 1)
+-- 12-bit JPEG support disabled (WITH_12BIT = 0)
+-- Arithmetic decoding support enabled (WITH_ARITH_DEC = 1)
+-- Arithmetic encoding support enabled (WITH_ARITH_ENC = 1)
+-- TurboJPEG API library enabled (WITH_TURBOJPEG = 1)
+-- TurboJPEG Java wrapper disabled (WITH_JAVA = 0)
+-- In-memory source/destination managers enabled (WITH_MEM_SRCDST = 1)
+-- Emulating libjpeg API/ABI v6.2 (WITH_JPEG7 = 0, WITH_JPEG8 = 0)
+-- libjpeg API shared library version = 62.3.0
+-- Compiler flags =  -O3 -DNDEBUG
+-- Linker flags =  
+-- Looking for sys/types.h
+-- Looking for sys/types.h - found
+-- Looking for stdint.h
+-- Looking for stdint.h - found
+-- Looking for stddef.h
+-- Looking for stddef.h - found
+-- Check size of size_t
+-- Check size of size_t - done
+-- Check size of unsigned long
+-- Check size of unsigned long - done
+-- Performing Test HAVE_BUILTIN_CTZL
+-- Performing Test HAVE_BUILTIN_CTZL - Success
+-- Performing Test RIGHT_SHIFT_IS_UNSIGNED
+-- Performing Test RIGHT_SHIFT_IS_UNSIGNED - Failed
+-- Performing Test INLINE_WORKS
+-- Performing Test INLINE_WORKS - Success
+-- INLINE = __inline__ __attribute__((always_inline)) (FORCE_INLINE = 1)
+-- Performing Test HAVE_THREAD_LOCAL
+-- Performing Test HAVE_THREAD_LOCAL - Success
+-- THREAD_LOCAL = __thread
+-- Performing Test HAVE_VERSION_SCRIPT
+-- Performing Test HAVE_VERSION_SCRIPT - Success
+-- Linker supports GNU-style version scripts
+-- CMAKE_EXECUTABLE_SUFFIX = 
+-- SIMD extensions: None (WITH_SIMD = 0)
+-- FLOATTEST = no-fp-contract
+-- RPM architecture = x86_64, DEB architecture = amd64
+-- Configuring done (11.3s)
+-- Generating done (0.1s)
+-- Build files have been written to: /tmp/tuned_work/sb-v2151
+scan-build: Analysis run complete.
+scan-build: Removing directory '/scratch/static_exp/tuning/scan_build_v2151/2026-12-07-180530-2795-1' because it contains no reports.
+scan-build: No bugs found.
+scan-build: Using '/usr/bin/clang' for static analysis
+[  0%] Building C object CMakeFiles/simd.dir/jsimd_none.c.o
+[  1%] Building C object CMakeFiles/rdjpgcom.dir/rdjpgcom.c.o
+[  1%] Built target simd
+[  2%] Building C object CMakeFiles/wrjpgcom.dir/wrjpgcom.c.o
+/tmp/tuned_work/libjpeg-turbo-v2151/rdjpgcom.c:243:16: warning: Potential out of bound access to the region with tainted index [alpha.security.ArrayBoundV2]
+  243 |     } else if (isprint(ch)) {
+      |                ^~~~~~~~~~~
+/usr/include/ctype.h:195:21: note: expanded from macro 'isprint'
+  195 | # define isprint(c)     __isctype((c), _ISprint)
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/ctype.h:89:4: note: expanded from macro '__isctype'
+   89 |   ((*__ctype_b_loc ())[(int) (c)] & (unsigned short int) type)
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+[  3%] Linking C executable rdjpgcom
+[  3%] Built target rdjpgcom
+[  4%] Building C object CMakeFiles/strtest.dir/strtest.c.o
+[  5%] Linking C executable strtest
+[  5%] Built target strtest
+[  6%] Building C object md5/CMakeFiles/md5cmp.dir/md5cmp.c.o
+[  6%] Building C object md5/CMakeFiles/md5cmp.dir/md5.c.o
+[  7%] Linking C executable wrjpgcom
+[  7%] Built target wrjpgcom
+[  8%] Building C object md5/CMakeFiles/md5cmp.dir/md5hl.c.o
+[  8%] Building C object CMakeFiles/jpeg-static.dir/jcapimin.c.o
+[  8%] Linking C executable md5cmp
+[  8%] Built target md5cmp
+[  9%] Building C object CMakeFiles/jpeg-static.dir/jcapistd.c.o
+[ 10%] Building C object CMakeFiles/jpeg-static.dir/jccoefct.c.o
+[ 10%] Building C object CMakeFiles/jpeg-static.dir/jccolor.c.o
+[ 11%] Building C object CMakeFiles/turbojpeg-static.dir/jcapimin.c.o
+[ 11%] Building C object CMakeFiles/turbojpeg-static.dir/jcapistd.c.o
+[ 12%] Building C object CMakeFiles/turbojpeg-static.dir/jccoefct.c.o
+/tmp/tuned_work/libjpeg-turbo-v2151/jccoefct.c:185:19: warning: Out of bound access to memory preceding the field 'MCU_buffer' [alpha.security.ArrayBoundV2]
+  185 |                   coef->MCU_buffer[blkn + bi - 1][0][0];
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/jccoefct.c:194:17: warning: Out of bound access to memory preceding the field 'MCU_buffer' [alpha.security.ArrayBoundV2]
+  194 |                 coef->MCU_buffer[blkn - 1][0][0];
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/jccoefct.c:374:24: warning: Array access results in an undefined pointer dereference [core.NullDereference]
+  374 |           buffer_ptr = buffer[ci][yindex + yoffset] + start_col;
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+3 warnings generated.
+[ 13%] Building C object CMakeFiles/jpeg-static.dir/jcdctmgr.c.o
+/tmp/tuned_work/libjpeg-turbo-v2151/jccoefct.c:185:19: warning: Out of bound access to memory preceding the field 'MCU_buffer' [alpha.security.ArrayBoundV2]
+  185 |                   coef->MCU_buffer[blkn + bi - 1][0][0];
+      |                   ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/jccoefct.c:194:17: warning: Out of bound access to memory preceding the field 'MCU_buffer' [alpha.security.ArrayBoundV2]
+  194 |                 coef->MCU_buffer[blkn - 1][0][0];
+      |                 ^~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/jccoefct.c:374:24: warning: Array access results in an undefined pointer dereference [core.NullDereference]
+  374 |           buffer_ptr = buffer[ci][yindex + yoffset] + start_col;
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+3 warnings generated.
+[ 14%] Building C object CMakeFiles/turbojpeg-static.dir/jccolor.c.o
+/tmp/tuned_work/libjpeg-turbo-v2151/jcdctmgr.c:106:5: warning: Value stored to 'val' is never read [deadcode.DeadStores]
+  106 |     val <<= 1;
+      |     ^       ~
+1 warning generated.
+[ 15%] Building C object CMakeFiles/jpeg-static.dir/jchuff.c.o
+[ 15%] Building C object CMakeFiles/turbojpeg-static.dir/jcdctmgr.c.o
+/tmp/tuned_work/libjpeg-turbo-v2151/jcdctmgr.c:106:5: warning: Value stored to 'val' is never read [deadcode.DeadStores]
+  106 |     val <<= 1;
+      |     ^       ~
+1 warning generated.
+[ 16%] Building C object CMakeFiles/turbojpeg-static.dir/jchuff.c.o
+[ 16%] Building C object CMakeFiles/jpeg-static.dir/jcicc.c.o
+[ 17%] Building C object CMakeFiles/jpeg-static.dir/jcinit.c.o
+[ 17%] Building C object CMakeFiles/jpeg-static.dir/jcmainct.c.o
+[ 18%] Building C object CMakeFiles/jpeg-static.dir/jcmarker.c.o
+[ 19%] Building C object CMakeFiles/turbojpeg-static.dir/jcicc.c.o
+[ 19%] Building C object CMakeFiles/turbojpeg-static.dir/jcinit.c.o
+[ 20%] Building C object CMakeFiles/turbojpeg-static.dir/jcmainct.c.o
+[ 21%] Building C object CMakeFiles/turbojpeg-static.dir/jcmarker.c.o
+[ 22%] Building C object CMakeFiles/jpeg-static.dir/jcmaster.c.o
+[ 22%] Building C object CMakeFiles/jpeg-static.dir/jcomapi.c.o
+[ 23%] Building C object CMakeFiles/jpeg-static.dir/jcparam.c.o
+[ 23%] Building C object CMakeFiles/turbojpeg-static.dir/jcmaster.c.o
+/tmp/tuned_work/libjpeg-turbo-v2151/jcparam.c:526:5: warning: Value stored to 'scanptr' is never read [deadcode.DeadStores]
+  526 |     scanptr = fill_a_scan(scanptr, 0, 1, 63, 1, 0);
+      |     ^         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/jcparam.c:537:5: warning: Value stored to 'scanptr' is never read [deadcode.DeadStores]
+  537 |     scanptr = fill_scans(scanptr, ncomps, 1, 63, 1, 0);
+      |     ^         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2 warnings generated.
+[ 24%] Building C object CMakeFiles/jpeg-static.dir/jcphuff.c.o
+[ 25%] Building C object CMakeFiles/turbojpeg-static.dir/jcomapi.c.o
+[ 25%] Building C object CMakeFiles/turbojpeg-static.dir/jcparam.c.o
+/tmp/tuned_work/libjpeg-turbo-v2151/jcparam.c:526:5: warning: Value stored to 'scanptr' is never read [deadcode.DeadStores]
+  526 |     scanptr = fill_a_scan(scanptr, 0, 1, 63, 1, 0);
+      |     ^         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/jcparam.c:537:5: warning: Value stored to 'scanptr' is never read [deadcode.DeadStores]
+  537 |     scanptr = fill_scans(scanptr, ncomps, 1, 63, 1, 0);
+      |     ^         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+2 warnings generated.
+[ 26%] Building C object CMakeFiles/turbojpeg-static.dir/jcphuff.c.o
+[ 26%] Building C object CMakeFiles/jpeg-static.dir/jcprepct.c.o
+[ 27%] Building C object CMakeFiles/turbojpeg-static.dir/jcprepct.c.o
+[ 28%] Building C object CMakeFiles/jpeg-static.dir/jcsample.c.o
+[ 29%] Building C object CMakeFiles/jpeg-static.dir/jctrans.c.o
+/tmp/tuned_work/libjpeg-turbo-v2151/jctrans.c:329:26: warning: Array access results in an undefined pointer dereference [core.NullDereference]
+  329 |             buffer_ptr = buffer[ci][yindex + yoffset] + start_col;
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/jctrans.c:344:38: warning: Out of bound access to memory preceding 'MCU_buffer' [alpha.security.ArrayBoundV2]
+  344 |             MCU_buffer[blkn][0][0] = MCU_buffer[blkn - 1][0][0];
+      |                                      ^~~~~~~~~~~~~~~~~~~~
+2 warnings generated.
+[ 29%] Building C object CMakeFiles/jpeg-static.dir/jdapimin.c.o
+[ 30%] Building C object CMakeFiles/jpeg-static.dir/jdapistd.c.o
+[ 30%] Building C object CMakeFiles/turbojpeg-static.dir/jcsample.c.o
+[ 31%] Building C object CMakeFiles/turbojpeg-static.dir/jctrans.c.o
+/tmp/tuned_work/libjpeg-turbo-v2151/jctrans.c:329:26: warning: Array access results in an undefined pointer dereference [core.NullDereference]
+  329 |             buffer_ptr = buffer[ci][yindex + yoffset] + start_col;
+      |                          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/jctrans.c:344:38: warning: Out of bound access to memory preceding 'MCU_buffer' [alpha.security.ArrayBoundV2]
+  344 |             MCU_buffer[blkn][0][0] = MCU_buffer[blkn - 1][0][0];
+      |                                      ^~~~~~~~~~~~~~~~~~~~
+2 warnings generated.
+[ 32%] Building C object CMakeFiles/turbojpeg-static.dir/jdapimin.c.o
+[ 32%] Building C object CMakeFiles/turbojpeg-static.dir/jdapistd.c.o
+[ 33%] Building C object CMakeFiles/jpeg-static.dir/jdatadst.c.o
+[ 33%] Building C object CMakeFiles/jpeg-static.dir/jdatasrc.c.o
+[ 34%] Building C object CMakeFiles/jpeg-static.dir/jdcoefct.c.o
+[ 35%] Building C object CMakeFiles/turbojpeg-static.dir/jdatadst.c.o
+[ 36%] Building C object CMakeFiles/turbojpeg-static.dir/jdatasrc.c.o
+[ 36%] Building C object CMakeFiles/turbojpeg-static.dir/jdcoefct.c.o
+/tmp/tuned_work/libjpeg-turbo-v2151/jdcoefct.c:226:24: warning: Array access results in an undefined pointer dereference [core.NullDereference]
+  226 |           buffer_ptr = buffer[ci][yindex + yoffset] + start_col;
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+[ 37%] Building C object CMakeFiles/jpeg-static.dir/jdcolor.c.o
+[ 37%] Building C object CMakeFiles/jpeg-static.dir/jddctmgr.c.o
+/tmp/tuned_work/libjpeg-turbo-v2151/jdcoefct.c:226:24: warning: Array access results in an undefined pointer dereference [core.NullDereference]
+  226 |           buffer_ptr = buffer[ci][yindex + yoffset] + start_col;
+      |                        ^~~~~~~~~~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+[ 38%] Building C object CMakeFiles/turbojpeg-static.dir/jdcolor.c.o
+[ 39%] Building C object CMakeFiles/jpeg-static.dir/jdhuff.c.o
+[ 40%] Building C object CMakeFiles/turbojpeg-static.dir/jddctmgr.c.o
+[ 40%] Building C object CMakeFiles/turbojpeg-static.dir/jdhuff.c.o
+/tmp/tuned_work/libjpeg-turbo-v2151/jdhuff.c:445:10: warning: Left shift overflows the capacity of 'int' [core.BitwiseShift]
+  445 |   code = GET_BITS(l);
+      |          ^~~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/jdhuff.h:166:56: note: expanded from macro 'GET_BITS'
+  166 |   (((int)(get_buffer >> (bits_left -= (nbits)))) & ((1 << (nbits)) - 1))
+      |                                                      ~~^~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/jdhuff.c:574:11: warning: Left shift overflows the capacity of 'int' [core.BitwiseShift]
+  574 |       r = GET_BITS(s);
+      |           ^~~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/jdhuff.h:166:56: note: expanded from macro 'GET_BITS'
+  166 |   (((int)(get_buffer >> (bits_left -= (nbits)))) & ((1 << (nbits)) - 1))
+      |                                                      ~~^~~~~~~~~~
+2 warnings generated.
+[ 41%] Building C object CMakeFiles/jpeg-static.dir/jdicc.c.o
+[ 41%] Building C object CMakeFiles/jpeg-static.dir/jdinput.c.o
+[ 42%] Building C object CMakeFiles/jpeg-static.dir/jdmainct.c.o
+[ 43%] Building C object CMakeFiles/jpeg-static.dir/jdmarker.c.o
+/tmp/tuned_work/libjpeg-turbo-v2151/jdhuff.c:445:10: warning: Left shift overflows the capacity of 'int' [core.BitwiseShift]
+  445 |   code = GET_BITS(l);
+      |          ^~~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/jdhuff.h:166:56: note: expanded from macro 'GET_BITS'
+  166 |   (((int)(get_buffer >> (bits_left -= (nbits)))) & ((1 << (nbits)) - 1))
+      |                                                      ~~^~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/jdhuff.c:574:11: warning: Left shift overflows the capacity of 'int' [core.BitwiseShift]
+  574 |       r = GET_BITS(s);
+      |           ^~~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/jdhuff.h:166:56: note: expanded from macro 'GET_BITS'
+  166 |   (((int)(get_buffer >> (bits_left -= (nbits)))) & ((1 << (nbits)) - 1))
+      |                                                      ~~^~~~~~~~~~
+2 warnings generated.
+[ 44%] Building C object CMakeFiles/turbojpeg-static.dir/jdicc.c.o
+[ 45%] Building C object CMakeFiles/turbojpeg-static.dir/jdinput.c.o
+[ 45%] Building C object CMakeFiles/turbojpeg-static.dir/jdmainct.c.o
+[ 46%] Building C object CMakeFiles/turbojpeg-static.dir/jdmarker.c.o
+[ 46%] Building C object CMakeFiles/jpeg-static.dir/jdmaster.c.o
+[ 47%] Building C object CMakeFiles/turbojpeg-static.dir/jdmaster.c.o
+[ 48%] Building C object CMakeFiles/jpeg-static.dir/jdmerge.c.o
+[ 49%] Building C object CMakeFiles/jpeg-static.dir/jdphuff.c.o
+[ 49%] Building C object CMakeFiles/turbojpeg-static.dir/jdmerge.c.o
+[ 50%] Building C object CMakeFiles/turbojpeg-static.dir/jdphuff.c.o
+[ 50%] Building C object CMakeFiles/jpeg-static.dir/jdpostct.c.o
+[ 51%] Building C object CMakeFiles/jpeg-static.dir/jdsample.c.o
+[ 52%] Building C object CMakeFiles/turbojpeg-static.dir/jdpostct.c.o
+[ 52%] Building C object CMakeFiles/turbojpeg-static.dir/jdsample.c.o
+[ 52%] Building C object CMakeFiles/jpeg-static.dir/jdtrans.c.o
+[ 53%] Building C object CMakeFiles/jpeg-static.dir/jerror.c.o
+[ 54%] Building C object CMakeFiles/jpeg-static.dir/jfdctflt.c.o
+[ 54%] Building C object CMakeFiles/jpeg-static.dir/jfdctfst.c.o
+[ 55%] Building C object CMakeFiles/jpeg-static.dir/jfdctint.c.o
+[ 56%] Building C object CMakeFiles/turbojpeg-static.dir/jdtrans.c.o
+[ 57%] Building C object CMakeFiles/jpeg-static.dir/jidctflt.c.o
+[ 58%] Building C object CMakeFiles/turbojpeg-static.dir/jerror.c.o
+[ 58%] Building C object CMakeFiles/turbojpeg-static.dir/jfdctflt.c.o
+[ 59%] Building C object CMakeFiles/turbojpeg-static.dir/jfdctfst.c.o
+[ 59%] Building C object CMakeFiles/jpeg-static.dir/jidctfst.c.o
+[ 59%] Building C object CMakeFiles/turbojpeg-static.dir/jfdctint.c.o
+[ 60%] Building C object CMakeFiles/turbojpeg-static.dir/jidctflt.c.o
+[ 61%] Building C object CMakeFiles/turbojpeg-static.dir/jidctfst.c.o
+[ 62%] Building C object CMakeFiles/jpeg-static.dir/jidctint.c.o
+[ 62%] Building C object CMakeFiles/turbojpeg-static.dir/jidctint.c.o
+[ 63%] Building C object CMakeFiles/jpeg-static.dir/jidctred.c.o
+[ 64%] Building C object CMakeFiles/turbojpeg-static.dir/jidctred.c.o
+[ 64%] Building C object CMakeFiles/jpeg-static.dir/jquant1.c.o
+[ 65%] Building C object CMakeFiles/jpeg-static.dir/jquant2.c.o
+[ 66%] Building C object CMakeFiles/turbojpeg-static.dir/jquant1.c.o
+[ 66%] Building C object CMakeFiles/turbojpeg-static.dir/jquant2.c.o
+/tmp/tuned_work/libjpeg-turbo-v2151/jquant2.c:511:67: warning: Division by zero [core.DivideZero]
+  511 |   cinfo->colormap[0][icolor] = (JSAMPLE)((c0total + (total >> 1)) / total);
+      |                                          ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+1 warning generated.
+[ 67%] Building C object CMakeFiles/jpeg-static.dir/jutils.c.o
+[ 67%] Building C object CMakeFiles/jpeg-static.dir/jmemmgr.c.o
+/tmp/tuned_work/libjpeg-turbo-v2151/jquant2.c:511:67: warning: Division by zero [core.DivideZero]
+  511 |   cinfo->colormap[0][icolor] = (JSAMPLE)((c0total + (total >> 1)) / total);
+      |                                          ~~~~~~~~~~~~~~~~~~~~~~~~~^~~~~~~
+1 warning generated.
+[ 68%] Building C object CMakeFiles/turbojpeg-static.dir/jutils.c.o
+[ 69%] Building C object CMakeFiles/turbojpeg-static.dir/jmemmgr.c.o
+[ 70%] Building C object CMakeFiles/jpeg-static.dir/jmemnobs.c.o
+[ 71%] Building C object CMakeFiles/jpeg-static.dir/jaricom.c.o
+[ 71%] Building C object CMakeFiles/jpeg-static.dir/jcarith.c.o
+[ 71%] Building C object CMakeFiles/turbojpeg-static.dir/jmemnobs.c.o
+[ 72%] Building C object CMakeFiles/turbojpeg-static.dir/jaricom.c.o
+[ 73%] Building C object CMakeFiles/turbojpeg-static.dir/jcarith.c.o
+/tmp/tuned_work/libjpeg-turbo-v2151/jcarith.c:491:11: warning: Although the value stored to 'v' is used in the enclosing expression, the value is never actually read from 'v' [deadcode.DeadStores]
+  491 |       if (v >>= cinfo->Al) break;
+      |           ^     ~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/jcarith.c:494:11: warning: Although the value stored to 'v' is used in the enclosing expression, the value is never actually read from 'v' [deadcode.DeadStores]
+  494 |       if (v >>= cinfo->Al) break;
+      |           ^     ~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/jcarith.c:502:25: warning: Out of bound access to memory preceding 'jpeg_natural_order' [alpha.security.ArrayBoundV2]
+  502 |       if ((v = (*block)[jpeg_natural_order[k]]) >= 0) {
+      |                         ^~~~~~~~~~~~~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/jcarith.c:625:11: warning: Although the value stored to 'v' is used in the enclosing expression, the value is never actually read from 'v' [deadcode.DeadStores]
+  625 |       if (v >>= cinfo->Al) break;
+      |           ^     ~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/jcarith.c:628:11: warning: Although the value stored to 'v' is used in the enclosing expression, the value is never actually read from 'v' [deadcode.DeadStores]
+  628 |       if (v >>= cinfo->Al) break;
+      |           ^     ~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/jcarith.c:634:11: warning: Although the value stored to 'v' is used in the enclosing expression, the value is never actually read from 'v' [deadcode.DeadStores]
+  634 |       if (v >>= cinfo->Ah) break;
+      |           ^     ~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/jcarith.c:637:11: warning: Although the value stored to 'v' is used in the enclosing expression, the value is never actually read from 'v' [deadcode.DeadStores]
+  637 |       if (v >>= cinfo->Ah) break;
+      |           ^     ~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/jcarith.c:646:25: warning: Out of bound access to memory preceding 'jpeg_natural_order' [alpha.security.ArrayBoundV2]
+  646 |       if ((v = (*block)[jpeg_natural_order[k]]) >= 0) {
+      |                         ^~~~~~~~~~~~~~~~~~~~~
+8 warnings generated.
+[ 74%] Building C object CMakeFiles/jpeg-static.dir/jdarith.c.o
+/tmp/tuned_work/libjpeg-turbo-v2151/jcarith.c:491:11: warning: Although the value stored to 'v' is used in the enclosing expression, the value is never actually read from 'v' [deadcode.DeadStores]
+  491 |       if (v >>= cinfo->Al) break;
+      |           ^     ~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/jcarith.c:494:11: warning: Although the value stored to 'v' is used in the enclosing expression, the value is never actually read from 'v' [deadcode.DeadStores]
+  494 |       if (v >>= cinfo->Al) break;
+      |           ^     ~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/jcarith.c:502:25: warning: Out of bound access to memory preceding 'jpeg_natural_order' [alpha.security.ArrayBoundV2]
+  502 |       if ((v = (*block)[jpeg_natural_order[k]]) >= 0) {
+      |                         ^~~~~~~~~~~~~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/jcarith.c:625:11: warning: Although the value stored to 'v' is used in the enclosing expression, the value is never actually read from 'v' [deadcode.DeadStores]
+  625 |       if (v >>= cinfo->Al) break;
+      |           ^     ~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/jcarith.c:628:11: warning: Although the value stored to 'v' is used in the enclosing expression, the value is never actually read from 'v' [deadcode.DeadStores]
+  628 |       if (v >>= cinfo->Al) break;
+      |           ^     ~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/jcarith.c:634:11: warning: Although the value stored to 'v' is used in the enclosing expression, the value is never actually read from 'v' [deadcode.DeadStores]
+  634 |       if (v >>= cinfo->Ah) break;
+      |           ^     ~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/jcarith.c:637:11: warning: Although the value stored to 'v' is used in the enclosing expression, the value is never actually read from 'v' [deadcode.DeadStores]
+  637 |       if (v >>= cinfo->Ah) break;
+      |           ^     ~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/jcarith.c:646:25: warning: Out of bound access to memory preceding 'jpeg_natural_order' [alpha.security.ArrayBoundV2]
+  646 |       if ((v = (*block)[jpeg_natural_order[k]]) >= 0) {
+      |                         ^~~~~~~~~~~~~~~~~~~~~
+8 warnings generated.
+[ 74%] Building C object CMakeFiles/turbojpeg-static.dir/jdarith.c.o
+/tmp/tuned_work/libjpeg-turbo-v2151/jdarith.c:470:27: warning: Out of bound access to memory preceding 'jpeg_natural_order' [alpha.security.ArrayBoundV2]
+  470 |       thiscoef = *block + jpeg_natural_order[k];
+      |                           ^~~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+[ 75%] Linking C static library libjpeg.a
+[ 75%] Built target jpeg-static
+[ 76%] Building C object CMakeFiles/turbojpeg-static.dir/turbojpeg.c.o
+/tmp/tuned_work/libjpeg-turbo-v2151/jdarith.c:470:27: warning: Out of bound access to memory preceding 'jpeg_natural_order' [alpha.security.ArrayBoundV2]
+  470 |       thiscoef = *block + jpeg_natural_order[k];
+      |                           ^~~~~~~~~~~~~~~~~~~~~
+1 warning generated.
+[ 77%] Building C object CMakeFiles/turbojpeg-static.dir/transupp.c.o
+/tmp/tuned_work/libjpeg-turbo-v2151/turbojpeg.c:304:11: warning: Potential out of bound access to the region with tainted index [alpha.security.ArrayBoundV2]
+  304 |       if (toupper(tempc) == 'B') {
+      |           ^~~~~~~~~~~~~~
+/usr/include/ctype.h:221:22: note: expanded from macro 'toupper'
+  221 | #  define toupper(c)    __tobody (c, toupper, *__ctype_toupper_loc (), (c))
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/ctype.h:169:10: note: expanded from macro '__tobody'
+  169 |         __res = (a)[(int) (c)];                                               \
+      |                 ^~~~~~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/turbojpeg.c:789:13: warning: Assigned value is garbage or undefined [core.uninitialized.Assign]
+  789 |   *jpegSize = size;
+      |             ^ ~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/turbojpeg.c:1389:3: warning: Value stored to 'width' is never read [deadcode.DeadStores]
+ 1389 |   width = scaledw;  height = scaledh;
+      |   ^       ~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/turbojpeg.c:1389:21: warning: Value stored to 'height' is never read [deadcode.DeadStores]
+ 1389 |   width = scaledw;  height = scaledh;
+      |                     ^        ~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/turbojpeg.c:1746:3: warning: Value stored to 'width' is never read [deadcode.DeadStores]
+ 1746 |   width = scaledw;  height = scaledh;
+      |   ^       ~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/turbojpeg.c:1746:21: warning: Value stored to 'height' is never read [deadcode.DeadStores]
+ 1746 |   width = scaledw;  height = scaledh;
+      |                     ^        ~~~~~~~
+6 warnings generated.
+[ 77%] Building C object CMakeFiles/turbojpeg-static.dir/jdatadst-tj.c.o
+[ 77%] Building C object CMakeFiles/cjpeg-static.dir/cjpeg.c.o
+[ 78%] Building C object CMakeFiles/turbojpeg-static.dir/jdatasrc-tj.c.o
+[ 79%] Building C object CMakeFiles/turbojpeg-static.dir/rdbmp.c.o
+/tmp/tuned_work/libjpeg-turbo-v2151/cjpeg.c:710:3: warning: Value stored to 'file_index' is never read [deadcode.DeadStores]
+  710 |   file_index = parse_switches(&cinfo, argc, argv, 0, TRUE);
+      |   ^            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/cjpeg.c:748:7: warning: Opened stream never closed. Potential resource leak [unix.Stream]
+  748 |   if (report)
+      |       ^~~~~~
+2 warnings generated.
+[ 80%] Building C object CMakeFiles/cjpeg-static.dir/cdjpeg.c.o
+[ 80%] Building C object CMakeFiles/cjpeg-static.dir/rdgif.c.o
+[ 80%] Building C object CMakeFiles/turbojpeg-static.dir/rdppm.c.o
+[ 81%] Building C object CMakeFiles/turbojpeg-static.dir/wrbmp.c.o
+[ 82%] Building C object CMakeFiles/cjpeg-static.dir/rdppm.c.o
+[ 83%] Building C object CMakeFiles/turbojpeg-static.dir/wrppm.c.o
+[ 83%] Linking C static library libturbojpeg.a
+[ 83%] Built target turbojpeg-static
+[ 83%] Building C object CMakeFiles/djpeg-static.dir/djpeg.c.o
+[ 84%] Building C object CMakeFiles/cjpeg-static.dir/rdswitch.c.o
+/tmp/tuned_work/libjpeg-turbo-v2151/rdswitch.c:35:8: warning: File position of the stream might be 'indeterminate' after a failed operation. Can cause undefined behavior [unix.Stream]
+   35 |   ch = getc(file);
+      |        ^~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/rdswitch.c:35:8: warning: Read function called when stream is in EOF state. Function has no effect [unix.Stream]
+   35 |   ch = getc(file);
+      |        ^~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/rdswitch.c:38:12: warning: File position of the stream might be 'indeterminate' after a failed operation. Can cause undefined behavior [unix.Stream]
+   38 |       ch = getc(file);
+      |            ^~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/rdswitch.c:38:12: warning: Read function called when stream is in EOF state. Function has no effect [unix.Stream]
+   38 |       ch = getc(file);
+      |            ^~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/rdswitch.c:60:12: warning: Potential out of bound access to the region with tainted index [alpha.security.ArrayBoundV2]
+   60 |   } while (isspace(ch));
+      |            ^~~~~~~~~~~
+/usr/include/ctype.h:197:21: note: expanded from macro 'isspace'
+  197 | # define isspace(c)     __isctype((c), _ISspace)
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/ctype.h:89:4: note: expanded from macro '__isctype'
+   89 |   ((*__ctype_b_loc ())[(int) (c)] & (unsigned short int) type)
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/rdswitch.c:69:10: warning: Potential out of bound access to the region with tainted index [alpha.security.ArrayBoundV2]
+   69 |     if (!isdigit(ch))
+      |          ^~~~~~~~~~~
+/usr/include/ctype.h:192:21: note: expanded from macro 'isdigit'
+  192 | # define isdigit(c)     __isctype((c), _ISdigit)
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/ctype.h:89:4: note: expanded from macro '__isctype'
+   89 |   ((*__ctype_b_loc ())[(int) (c)] & (unsigned short int) type)
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/rdswitch.c:156:23: warning: Potential out of bound access to the region with tainted index [alpha.security.ArrayBoundV2]
+  156 |   while (ch != EOF && isspace(ch))
+      |                       ^~~~~~~~~~~
+/usr/include/ctype.h:197:21: note: expanded from macro 'isspace'
+  197 | # define isspace(c)     __isctype((c), _ISspace)
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/ctype.h:89:4: note: expanded from macro '__isctype'
+   89 |   ((*__ctype_b_loc ())[(int) (c)] & (unsigned short int) type)
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/rdswitch.c:159:9: warning: File position of the stream might be 'indeterminate' after a failed operation. Can cause undefined behavior [unix.Stream]
+  159 |     if (ungetc(ch, file) == EOF)
+      |         ^~~~~~~~~~~~~~~~
+8 warnings generated.
+[ 84%] Building C object CMakeFiles/cjpeg-static.dir/rdbmp.c.o
+/tmp/tuned_work/libjpeg-turbo-v2151/djpeg.c:661:3: warning: Value stored to 'file_index' is never read [deadcode.DeadStores]
+  661 |   file_index = parse_switches(&cinfo, argc, argv, 0, TRUE);
+      |   ^            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/djpeg.c:807:35: warning: Assigned value is garbage or undefined [core.uninitialized.Assign]
+  807 |     progress.pub.completed_passes = progress.pub.total_passes;
+      |                                   ^ ~~~~~~~~~~~~~~~~~~~~~~~~~
+2 warnings generated.
+[ 85%] Building C object CMakeFiles/djpeg-static.dir/cdjpeg.c.o
+[ 86%] Building C object CMakeFiles/djpeg-static.dir/rdcolmap.c.o
+[ 87%] Building C object CMakeFiles/cjpeg-static.dir/rdtarga.c.o
+[ 87%] Building C object CMakeFiles/djpeg-static.dir/rdswitch.c.o
+[ 88%] Linking C executable cjpeg-static
+[ 88%] Built target cjpeg-static
+[ 89%] Building C object CMakeFiles/djpeg-static.dir/wrgif.c.o
+/tmp/tuned_work/libjpeg-turbo-v2151/rdswitch.c:35:8: warning: File position of the stream might be 'indeterminate' after a failed operation. Can cause undefined behavior [unix.Stream]
+   35 |   ch = getc(file);
+      |        ^~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/rdswitch.c:35:8: warning: Read function called when stream is in EOF state. Function has no effect [unix.Stream]
+   35 |   ch = getc(file);
+      |        ^~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/rdswitch.c:38:12: warning: File position of the stream might be 'indeterminate' after a failed operation. Can cause undefined behavior [unix.Stream]
+   38 |       ch = getc(file);
+      |            ^~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/rdswitch.c:38:12: warning: Read function called when stream is in EOF state. Function has no effect [unix.Stream]
+   38 |       ch = getc(file);
+      |            ^~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/rdswitch.c:60:12: warning: Potential out of bound access to the region with tainted index [alpha.security.ArrayBoundV2]
+   60 |   } while (isspace(ch));
+      |            ^~~~~~~~~~~
+/usr/include/ctype.h:197:21: note: expanded from macro 'isspace'
+  197 | # define isspace(c)     __isctype((c), _ISspace)
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/ctype.h:89:4: note: expanded from macro '__isctype'
+   89 |   ((*__ctype_b_loc ())[(int) (c)] & (unsigned short int) type)
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/rdswitch.c:69:10: warning: Potential out of bound access to the region with tainted index [alpha.security.ArrayBoundV2]
+   69 |     if (!isdigit(ch))
+      |          ^~~~~~~~~~~
+/usr/include/ctype.h:192:21: note: expanded from macro 'isdigit'
+  192 | # define isdigit(c)     __isctype((c), _ISdigit)
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/ctype.h:89:4: note: expanded from macro '__isctype'
+   89 |   ((*__ctype_b_loc ())[(int) (c)] & (unsigned short int) type)
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/rdswitch.c:156:23: warning: Potential out of bound access to the region with tainted index [alpha.security.ArrayBoundV2]
+  156 |   while (ch != EOF && isspace(ch))
+      |                       ^~~~~~~~~~~
+/usr/include/ctype.h:197:21: note: expanded from macro 'isspace'
+  197 | # define isspace(c)     __isctype((c), _ISspace)
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/ctype.h:89:4: note: expanded from macro '__isctype'
+   89 |   ((*__ctype_b_loc ())[(int) (c)] & (unsigned short int) type)
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/rdswitch.c:159:9: warning: File position of the stream might be 'indeterminate' after a failed operation. Can cause undefined behavior [unix.Stream]
+  159 |     if (ungetc(ch, file) == EOF)
+      |         ^~~~~~~~~~~~~~~~
+8 warnings generated.
+[ 90%] Building C object CMakeFiles/djpeg-static.dir/wrppm.c.o
+[ 90%] Building C object CMakeFiles/jpegtran-static.dir/jpegtran.c.o
+/tmp/tuned_work/libjpeg-turbo-v2151/jpegtran.c:672:3: warning: Value stored to 'file_index' is never read [deadcode.DeadStores]
+  672 |   file_index = parse_switches(&dstinfo, argc, argv, 0, TRUE);
+      |   ^            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/jpegtran.c:722:31: warning: The right operand of '+' is a garbage value [core.UndefinedBinaryOperatorResult]
+  722 |     exit(jsrcerr.num_warnings + jdroperr.num_warnings +
+      |                               ^ ~~~~~~~~~~~~~~~~~~~~~
+2 warnings generated.
+[ 91%] Building C object CMakeFiles/jpegtran-static.dir/cdjpeg.c.o
+[ 92%] Building C object CMakeFiles/jpegtran-static.dir/rdswitch.c.o
+[ 92%] Building C object CMakeFiles/djpeg-static.dir/wrbmp.c.o
+/tmp/tuned_work/libjpeg-turbo-v2151/rdswitch.c:35:8: warning: File position of the stream might be 'indeterminate' after a failed operation. Can cause undefined behavior [unix.Stream]
+   35 |   ch = getc(file);
+      |        ^~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/rdswitch.c:35:8: warning: Read function called when stream is in EOF state. Function has no effect [unix.Stream]
+   35 |   ch = getc(file);
+      |        ^~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/rdswitch.c:38:12: warning: File position of the stream might be 'indeterminate' after a failed operation. Can cause undefined behavior [unix.Stream]
+   38 |       ch = getc(file);
+      |            ^~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/rdswitch.c:38:12: warning: Read function called when stream is in EOF state. Function has no effect [unix.Stream]
+   38 |       ch = getc(file);
+      |            ^~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/rdswitch.c:60:12: warning: Potential out of bound access to the region with tainted index [alpha.security.ArrayBoundV2]
+   60 |   } while (isspace(ch));
+      |            ^~~~~~~~~~~
+/usr/include/ctype.h:197:21: note: expanded from macro 'isspace'
+  197 | # define isspace(c)     __isctype((c), _ISspace)
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/ctype.h:89:4: note: expanded from macro '__isctype'
+   89 |   ((*__ctype_b_loc ())[(int) (c)] & (unsigned short int) type)
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/rdswitch.c:69:10: warning: Potential out of bound access to the region with tainted index [alpha.security.ArrayBoundV2]
+   69 |     if (!isdigit(ch))
+      |          ^~~~~~~~~~~
+/usr/include/ctype.h:192:21: note: expanded from macro 'isdigit'
+  192 | # define isdigit(c)     __isctype((c), _ISdigit)
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/ctype.h:89:4: note: expanded from macro '__isctype'
+   89 |   ((*__ctype_b_loc ())[(int) (c)] & (unsigned short int) type)
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/rdswitch.c:156:23: warning: Potential out of bound access to the region with tainted index [alpha.security.ArrayBoundV2]
+  156 |   while (ch != EOF && isspace(ch))
+      |                       ^~~~~~~~~~~
+/usr/include/ctype.h:197:21: note: expanded from macro 'isspace'
+  197 | # define isspace(c)     __isctype((c), _ISspace)
+      |                         ^~~~~~~~~~~~~~~~~~~~~~~~
+/usr/include/ctype.h:89:4: note: expanded from macro '__isctype'
+   89 |   ((*__ctype_b_loc ())[(int) (c)] & (unsigned short int) type)
+      |    ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+/tmp/tuned_work/libjpeg-turbo-v2151/rdswitch.c:159:9: warning: File position of the stream might be 'indeterminate' after a failed operation. Can cause undefined behavior [unix.Stream]
+  159 |     if (ungetc(ch, file) == EOF)
+      |         ^~~~~~~~~~~~~~~~
+8 warnings generated.
+[ 92%] Building C object CMakeFiles/jpegtran-static.dir/transupp.c.o
+[ 93%] Building C object CMakeFiles/djpeg-static.dir/wrtarga.c.o
+[ 94%] Linking C executable djpeg-static
+[ 94%] Built target djpeg-static
+[ 94%] Building C object CMakeFiles/tjunittest-static.dir/tjunittest.c.o
+[ 95%] Building C object CMakeFiles/tjunittest-static.dir/tjutil.c.o
+[ 96%] Building C object CMakeFiles/tjunittest-static.dir/md5/md5.c.o
+[ 96%] Building C object CMakeFiles/tjunittest-static.dir/md5/md5hl.c.o
+[ 97%] Linking C executable tjunittest-static
+[ 97%] Built target tjunittest-static
+[ 97%] Building C object CMakeFiles/tjbench-static.dir/tjbench.c.o
+[ 98%] Linking C executable jpegtran-static
+[ 98%] Built target jpegtran-static
+[ 99%] Building C object CMakeFiles/tjbench-static.dir/tjutil.c.o
+[100%] Linking C executable tjbench-static
+[100%] Built target tjbench-static
+scan-build: Analysis run complete.
+scan-build: 38 bugs found.
+scan-build: Run 'scan-view /scratch/static_exp/tuning/scan_build_v2151/2026-12-07-180542-3095-1' to examine bug reports.

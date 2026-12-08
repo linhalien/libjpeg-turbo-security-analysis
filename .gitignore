@@ -7,12 +7,20 @@ results/out_seeded/
 *.zip
 *.profraw
 *.profdata
+*.lock
 __pycache__/
+.vscode/
+HONGGFUZZ.REPORT.TXT
 
 # TV2 build artifacts
 tv2/build/
 
-# TV2 fuzzing intermediate data
+# TV2 fuzzing raw campaigns and large duplicate dumps
+tv2/results/campaigns/
+tv2/results/phase6_hfuzz/*/workspace/
+tv2/results/phase6_hfuzz_rerun_4h/
+tv2/results/phase7_crash_analysis/hfuzz_v1590/all_replays/all_replays.csv
+tv2/results/phase7_crash_analysis/hfuzz_v1590/all_replays/groups.csv
 tv2/results/**/default/
 tv2/results/**/corpus/
 tv2/results/**/*.profraw
@@ -28,3 +36,7 @@ tv2/results/**/HF.sanitizer.log.*
 tv2/results/**/SIGABRT*.fuzz
 tv2/results/**/HONGGFUZZ.REPORT.TXT
 tv2/results/**/*.pid
+
+# Static analysis temp & crash dumps
+static/results/**/failures/
+static/src/

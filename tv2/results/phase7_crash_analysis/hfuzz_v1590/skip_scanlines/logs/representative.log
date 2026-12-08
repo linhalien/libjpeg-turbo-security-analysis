@@ -1,0 +1,26 @@
+Corrupt JPEG data: 27 extraneous bytes before marker 0xdb
+[+] Decompressing 227x149 with do_fancy_upsampling=FALSE, skip_lines=1
+/workspace/targets/libjpeg-turbo-1.5.90/jdapistd.c:325:36: runtime error: member access within null pointer of type 'struct jpeg_color_deconverter'
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /workspace/targets/libjpeg-turbo-1.5.90/jdapistd.c:325:36 
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==99921==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000008 (pc 0x6427b7885da6 bp 0x7ffe94ab46d0 sp 0x7ffe94ab4680 T0)
+==99921==The signal is caused by a READ memory access.
+==99921==Hint: address points to the zero page.
+==99921==WARNING: invalid path to external symbolizer!
+==99921==WARNING: Failed to use and restart external symbolizer!
+    #0 0x6427b7885da6  (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_skip_scanlines+0x1dcda6) (BuildId: 6684b368ae109c6ed8b2972ce4e3a8dceda075eb)
+    #1 0x6427b7883c6a  (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_skip_scanlines+0x1dac6a) (BuildId: 6684b368ae109c6ed8b2972ce4e3a8dceda075eb)
+    #2 0x6427b7873c0d  (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_skip_scanlines+0x1cac0d) (BuildId: 6684b368ae109c6ed8b2972ce4e3a8dceda075eb)
+    #3 0x738f5742a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #4 0x738f5742a28a  (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #5 0x6427b778b3a4  (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_skip_scanlines+0xe23a4) (BuildId: 6684b368ae109c6ed8b2972ce4e3a8dceda075eb)
+
+==99921==Register values:
+rax = 0x0000000000000001  rbx = 0x00007ffe94ab4900  rcx = 0x0000000000000001  rdx = 0x0000000000000000  
+rdi = 0x00007ffe94ab39d8  rsi = 0x0000000000000000  rbp = 0x00007ffe94ab46d0  rsp = 0x00007ffe94ab4680  
+ r8 = 0x000000000000007c   r9 = 0x0000000000000000  r10 = 0xafffff00000fffff  r11 = 0x0000000000000246  
+r12 = 0x0000000000000008  r13 = 0x00000fffd295696d  r14 = 0x00007ffe94ab4b68  r15 = 0x0000000000000001  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_skip_scanlines+0x1dcda6) (BuildId: 6684b368ae109c6ed8b2972ce4e3a8dceda075eb) 
+==99921==ABORTING

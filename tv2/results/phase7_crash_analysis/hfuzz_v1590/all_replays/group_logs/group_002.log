@@ -1,0 +1,40 @@
+TARGET=skip_scanlines
+MODE=skip=1
+COUNT=4312
+SIGNATURE=UBSAN | /workspace/targets/libjpeg-turbo-1.5.90/jdapistd.c:325:36: runtime error: member access within null pointer of type 'struct jpeg_color_deconverter'
+REPRESENTATIVE=/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/results/phase6_hfuzz_rerun_4h/skip_scanlines_v1590/crashes/SIGSEGV.PC.5557126e7cd0.STACK.1acd002c19.CODE.1.ADDR.8.INSTR.mov____(%r12),%rax.fuzz
+
+
+Corrupt JPEG data: 11 extraneous bytes before marker 0xdb
+[+] Decompressing 227x149 with do_fancy_upsampling=FALSE, skip_lines=1
+/workspace/targets/libjpeg-turbo-1.5.90/jdapistd.c:325:36: runtime error: member access within null pointer of type 'struct jpeg_color_deconverter'
+==22945==WARNING: invalid path to external symbolizer!
+==22945==WARNING: Failed to use and restart external symbolizer!
+    #0 0x55c70db7f1e1  (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_skip_scanlines+0x1dd1e1) (BuildId: 6684b368ae109c6ed8b2972ce4e3a8dceda075eb)
+    #1 0x55c70db7cc6a  (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_skip_scanlines+0x1dac6a) (BuildId: 6684b368ae109c6ed8b2972ce4e3a8dceda075eb)
+    #2 0x55c70db6cc0d  (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_skip_scanlines+0x1cac0d) (BuildId: 6684b368ae109c6ed8b2972ce4e3a8dceda075eb)
+    #3 0x73504442a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #4 0x73504442a28a  (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #5 0x55c70da843a4  (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_skip_scanlines+0xe23a4) (BuildId: 6684b368ae109c6ed8b2972ce4e3a8dceda075eb)
+
+SUMMARY: UndefinedBehaviorSanitizer: undefined-behavior /workspace/targets/libjpeg-turbo-1.5.90/jdapistd.c:325:36 
+AddressSanitizer:DEADLYSIGNAL
+=================================================================
+==22945==ERROR: AddressSanitizer: SEGV on unknown address 0x000000000008 (pc 0x55c70db7eda6 bp 0x7ffe556bbed0 sp 0x7ffe556bbe80 T0)
+==22945==The signal is caused by a READ memory access.
+==22945==Hint: address points to the zero page.
+    #0 0x55c70db7eda6  (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_skip_scanlines+0x1dcda6) (BuildId: 6684b368ae109c6ed8b2972ce4e3a8dceda075eb)
+    #1 0x55c70db7cc6a  (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_skip_scanlines+0x1dac6a) (BuildId: 6684b368ae109c6ed8b2972ce4e3a8dceda075eb)
+    #2 0x55c70db6cc0d  (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_skip_scanlines+0x1cac0d) (BuildId: 6684b368ae109c6ed8b2972ce4e3a8dceda075eb)
+    #3 0x73504442a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #4 0x73504442a28a  (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)
+    #5 0x55c70da843a4  (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_skip_scanlines+0xe23a4) (BuildId: 6684b368ae109c6ed8b2972ce4e3a8dceda075eb)
+
+==22945==Register values:
+rax = 0x0000000000000001  rbx = 0x00007ffe556bc100  rcx = 0x0000000000000001  rdx = 0x0000000000000000  
+rdi = 0x00007ffe556bb1d8  rsi = 0x0000000000000000  rbp = 0x00007ffe556bbed0  rsp = 0x00007ffe556bbe80  
+ r8 = 0x000000000000007c   r9 = 0x0000000000000000  r10 = 0xafffff00000fffff  r11 = 0x0000000000000246  
+r12 = 0x0000000000000008  r13 = 0x00000fffcaad786d  r14 = 0x00007ffe556bc368  r15 = 0x0000000000000001  
+AddressSanitizer can not provide additional info.
+SUMMARY: AddressSanitizer: SEGV (/home/alienlinh/projects/libjpeg-turbo-security-analysis/tv2/build/v1590/repro_skip_scanlines+0x1dcda6) (BuildId: 6684b368ae109c6ed8b2972ce4e3a8dceda075eb) 
+==22945==ABORTING

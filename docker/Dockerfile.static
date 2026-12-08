@@ -1,0 +1,14 @@
+# Extends the base fuzzing image (docker/Dockerfile) with static analysis tools.
+# Build base first: docker build -t libjpeg-fuzz-env -f docker/Dockerfile .
+# Then build this:  docker build -t libjpeg-static-env -f docker/Dockerfile.static .
+FROM libjpeg-fuzz-env
+
+ENV DEBIAN_FRONTEND=noninteractive
+
+RUN apt-get update && apt-get install -y \
+    cppcheck \
+    clang-tools \
+    python3 \
+    && rm -rf /var/lib/apt/lists/*
+
+WORKDIR /workspace

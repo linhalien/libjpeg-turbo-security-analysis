@@ -1,0 +1,2 @@
+stack_signature	crash_file	exit_code	asan_ubsan_finding
+d7a2f0c45	SIGVTALRM.PC.629ef3406313.STACK.d7a2f0c45.CODE.0.ADDR.6fe0760e05e8.INSTR.mov____%rbx,%rdi.fuzz	127	

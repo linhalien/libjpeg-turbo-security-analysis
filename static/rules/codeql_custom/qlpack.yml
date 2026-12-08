@@ -1,0 +1,4 @@
+name: libjpeg-custom-queries
+version: 0.0.2
+dependencies:
+  codeql/cpp-all: "*"
